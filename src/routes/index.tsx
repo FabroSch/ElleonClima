@@ -42,10 +42,10 @@ function Index() {
       <main>
         <Hero />
         <BrandMarquee />
-        <Services />
-        <About />
         <Gallery />
         <Process />
+        <Services />
+        <About />
         <CoverageMap />
         <Faqs />
         <Contact />
