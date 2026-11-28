@@ -292,26 +292,78 @@ export function Gallery() {
 
 export function Process() {
   return (
-    <section id="proceso" className={`${section} bg-navy text-navy-foreground`}>
+    <section id="proceso" className={`${section} overflow-hidden bg-navy text-navy-foreground`}>
       <div className={container}>
         <Reveal>
           <Eyebrow onDark>{process.eyebrow}</Eyebrow>
           <Heading>{process.title}</Heading>
         </Reveal>
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+
+        <Reveal className="mt-12 sm:mt-16">
+          <div className="process-illustration relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b223b] px-5 py-8 sm:px-10 sm:py-10">
+            <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
+              <div className="absolute -top-24 left-1/4 size-64 rounded-full bg-cyan/20 blur-3xl" />
+              <div className="absolute -right-16 -bottom-28 size-72 rounded-full bg-brand/30 blur-3xl" />
+            </div>
+            <svg viewBox="0 0 900 250" role="img" aria-label="Unidad interior y unidad exterior de aire acondicionado conectadas por tuberías" className="relative mx-auto block w-full max-w-4xl">
+              <defs>
+                <linearGradient id="processPipe" x1="0" x2="1">
+                  <stop offset="0%" stopColor="#54c8e8" />
+                  <stop offset="100%" stopColor="#7baee8" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="#d7e9f5" strokeWidth="2">
+                <rect x="95" y="46" width="270" height="62" rx="18" fill="#163a5a" />
+                <path d="M118 87h224" stroke="#6b879f" strokeWidth="1.5" />
+                <path d="M128 62h195" stroke="#e6f4fb" strokeWidth="3" strokeLinecap="round" />
+                <rect x="592" y="65" width="195" height="135" rx="18" fill="#163a5a" />
+                <circle cx="690" cy="132" r="48" stroke="#8fb5ce" />
+                <circle cx="690" cy="132" r="8" fill="#8fb5ce" />
+                <path d="M690 124c-10-25-3-31 6-29 12 3 8 19 2 31M698 132c25-10 31-3 29 6-3 12-19 8-31 2M690 140c10 25 3 31-6 29-12-3-8-19-2-31M682 132c-25 10-31 3-29-6 3-12 19-8 31-2" fill="#8fb5ce" stroke="none" />
+                <path d="M615 184h150" stroke="#6b879f" />
+              </g>
+              <path className="process-pipe" d="M365 77h85q24 0 24 24v66q0 24 24 24h94" fill="none" stroke="url(#processPipe)" strokeWidth="5" strokeLinecap="round" />
+              <path className="process-pipe process-pipe-delay" d="M365 94h58q18 0 18 18v48q0 18 18 18h133" fill="none" stroke="#8fb5ce" strokeWidth="2" strokeLinecap="round" />
+              <g fill="#c5e9f7" fontSize="13" fontFamily="Manrope, sans-serif" textAnchor="middle">
+                <text x="230" y="137">UNIDAD INTERIOR</text>
+                <text x="690" y="222">UNIDAD EXTERIOR</text>
+              </g>
+              <circle className="process-flow-dot" cx="365" cy="77" r="5" fill="#7ee7ff" />
+              <circle className="process-flow-dot process-flow-dot-delay" cx="365" cy="94" r="4" fill="#ffffff" />
+            </svg>
+            <p className="relative mt-5 text-center text-xs tracking-[0.18em] text-cyan/80 uppercase">Conexión · Precisión · Puesta en marcha</p>
+          </div>
+        </Reveal>
+
+        <ol className="process-steps mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {process.steps.map((step, index) => (
-            <li key={step.title}>
-              <Reveal delay={index * 80} className="border-t border-navy-foreground/20 pt-6">
-                <p className="text-sm font-medium text-cyan tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy-foreground/70">{step.text}</p>
-              </Reveal>
+            <li key={step.title} className="process-step rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6" style={{ animationDelay: `${index * 0.45}s` }}>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold tabular-nums text-cyan">{String(index + 1).padStart(2, "0")}</span>
+                <span className="process-step-line h-px flex-1 bg-white/15" />
+                <span className="size-2 rounded-full bg-cyan/70" />
+              </div>
+              <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-navy-foreground/70">{step.text}</p>
             </li>
           ))}
         </ol>
       </div>
+      <style>{`
+        .process-pipe { stroke-dasharray: 12 12; animation: pipeFlow 3s linear infinite; }
+        .process-pipe-delay { animation-duration: 4.5s; animation-direction: reverse; }
+        .process-flow-dot { animation: flowDot 4s ease-in-out infinite; }
+        .process-flow-dot-delay { animation-delay: 1.8s; }
+        .process-step { opacity: 0; transform: translateY(14px); animation: processStepIn .8s ease-out forwards; }
+        .process-step-line { transform-origin: left; animation: processLine 1.1s ease-out both; animation-delay: inherit; }
+        @keyframes pipeFlow { to { stroke-dashoffset: -48; } }
+        @keyframes flowDot { 0%, 100% { transform: translate(0,0); opacity: .4; } 50% { transform: translate(210px,110px); opacity: 1; } }
+        @keyframes processStepIn { to { opacity: 1; transform: translateY(0); } }
+        @keyframes processLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @media (prefers-reduced-motion: reduce) {
+          .process-pipe, .process-flow-dot, .process-step, .process-step-line { animation: none !important; opacity: 1; transform: none; }
+        }
+      `}</style>
     </section>
   );
 }
@@ -470,8 +522,17 @@ export function Footer() {
 export function FloatingWhatsApp() {
   const message = encodeURIComponent("Hola, quisiera solicitar información sobre vuestros servicios de climatización.");
   return (
-    <a href={`https://wa.me/${contact.whatsapp}?text=${message}`} target="_blank" rel="noreferrer" aria-label="Contactar con EL LEON CLIMA por WhatsApp" className="fixed right-5 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]">
-      <MessageCircle className="size-7" strokeWidth={2.2} />
+    <a
+      href={`https://wa.me/${contact.whatsapp}?text=${message}`}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Contactar con EL LEON CLIMA por WhatsApp"
+      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#25D366] px-4 text-white shadow-lg transition-all duration-300 hover:w-44 hover:justify-start hover:shadow-xl focus-visible:w-44 focus-visible:justify-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 shrink-0 fill-current">
+        <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-3.78.99 1.01-3.68-.25-.4a10.5 10.5 0 1 1 8.81 4.77Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" />
+      </svg>
+      <span className="whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
     </a>
   );
 }
