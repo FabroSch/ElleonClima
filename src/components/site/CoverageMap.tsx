@@ -18,10 +18,10 @@ const costaDelSol = [
 const malagaAxarquia = [
   "Málaga", "Rincón de la Victoria", "Totalán", "Moclinejo", "Macharaviaya", "Almáchar", "El Borge",
   "Vélez-Málaga", "Algarrobo", "Sayalonga", "Cómpeta", "Canillas de Albaida",
-  "Árchez", "Salares", "Sedella", "Canillas de Aceituno", "Alcaucín",
+  "Árchez", "Salares", "Sedella", "Canillas de Aceituno", "Alcaucín", "Alfarnate", "Alfarnatejo",
   "Viñuela", "Periana", "Alfarnate", "Alfarnatejo", "Riogordo",
   "Colmenar", "Comares", "Cútar", "Benamargosa", "Benamocarra",
-  "Iznate", "Arenas", "Torrox", "Nerja", "Frigiliana",
+  "Iznate", "Arenas", "Torrox", "Nerja", "Frigiliana", "El Borge", "Almáchar",
 ];
 
 const zoneFor = (name: string) => {
