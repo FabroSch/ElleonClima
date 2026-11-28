@@ -69,11 +69,11 @@ export function BrandMarquee() {
           width: 100%;
           height: 42px;
           object-fit: contain;
-          filter: grayscale(1);
-          opacity: .78;
-          transition: filter .2s ease, opacity .2s ease;
+          filter: none;
+          opacity: .92;
+          transition: opacity .2s ease;
         }
-        .brand-marquee__item:hover .brand-marquee__logo { filter: grayscale(0); opacity: 1; }
+        .brand-marquee__item:hover .brand-marquee__logo { opacity: 1; }
         .brand-marquee__fallback {
           position: absolute;
           inset: 0;
