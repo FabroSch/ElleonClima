@@ -279,11 +279,7 @@ export function Gallery() {
             </li>
           ))}
         </ul>
-        {gallery.isSample && (
-          <p data-sample-note className="mt-10 text-sm text-muted-foreground">
-            {gallery.sampleNote}
-          </p>
-        )}
+
       </div>
     </section>
   );
@@ -293,13 +289,13 @@ export function Process() {
   return (
     <section id="proceso" className={`${section} overflow-hidden bg-navy text-navy-foreground`}>
       <div className={container}>
-        <Reveal>
-          <Eyebrow onDark>{process.eyebrow}</Eyebrow>
-          <Heading>{process.title}</Heading>
-        </Reveal>
-
         <Reveal className="mt-12 sm:mt-16">
           <div className="process-illustration relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b223b] px-5 py-8 sm:px-10 sm:py-10">
+            <div className="relative z-10 mx-auto mb-5 max-w-2xl text-center">
+              <Eyebrow onDark>{process.eyebrow}</Eyebrow>
+              <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-balance sm:text-2xl">{process.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-navy-foreground/65">Cada etapa cuenta para que el equipo funcione de forma eficiente y segura.</p>
+            </div>
             <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
               <div className="absolute -top-24 left-1/4 size-64 rounded-full bg-cyan/20 blur-3xl" />
               <div className="absolute -right-16 -bottom-28 size-72 rounded-full bg-brand/30 blur-3xl" />
@@ -528,7 +524,7 @@ export function FloatingWhatsApp() {
       aria-label="Contactar con EL LEON CLIMA por WhatsApp"
       className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#25D366] px-4 text-white shadow-lg transition-all duration-300 hover:w-44 hover:justify-start hover:shadow-xl focus-visible:w-44 focus-visible:justify-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 shrink-0 fill-current">
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 shrink-0 fill-white opacity-100 transition-all duration-300 group-hover:left-4 group-hover:translate-x-0">
         <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-3.78.99 1.01-3.68-.25-.4a10.5 10.5 0 1 1 8.81 4.77Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" />
       </svg>
       <span className="whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
