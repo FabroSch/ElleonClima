@@ -185,6 +185,10 @@ export function CoverageMap() {
           <div className="coverage-map-credit">
             Límites municipales: datos cartográficos basados en el IGN · BDLJE CC-BY 4.0
           </div>
+          <div className="coverage-map-outside">
+            <span>¿Tu localidad está fuera de estas zonas?</span>
+            <a href={"https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent("Hola, quisiera consultar si realizan instalaciones fuera de la zona de cobertura indicada en el mapa.")} target="_blank" rel="noopener noreferrer">Consultar otra localidad <span aria-hidden="true">→</span></a>
+          </div>
           <style>{`
             .coverage-map-shell {
               overflow: hidden;
