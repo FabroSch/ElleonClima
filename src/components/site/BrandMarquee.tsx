@@ -5,7 +5,7 @@ const brands = [
   { name: "LG", src: "https://cdn.simpleicons.org/lg" },
   { name: "Samsung", src: "https://cdn.simpleicons.org/samsung" },
   { name: "Airzone", src: "https://cdn.simpleicons.org/airzone" },
-  { name: "Johnson", src: "https://cdn.simpleicons.org/johnson" },
+  { name: "Johnson", src: "" },
   { name: "Midea", src: "https://cdn.simpleicons.org/midea" },
   { name: "SkyLuxe", src: "https://skyluxe.es/favicon.ico" },
   { name: "Haier", src: "https://cdn.simpleicons.org/haier" },
@@ -38,6 +38,8 @@ export function BrandMarquee() {
                 className="brand-marquee__logo"
                 loading="lazy"
                 src={brand.src}
+                onError={(event) => { event.currentTarget.hidden = true; }}
+                hidden={!brand.src}
               />
               <span className="brand-marquee__fallback">{brand.name}</span>
             </div>
@@ -87,7 +89,8 @@ export function BrandMarquee() {
           opacity: 0;
           pointer-events: none;
         }
-        .brand-marquee__logo:not([src]), .brand-marquee__logo[src=""] { display: none; }
+        .brand-marquee__logo[hidden] { display: none; }
+        .brand-marquee__item:has(.brand-marquee__logo[hidden]) .brand-marquee__fallback { opacity: 1; }
         @keyframes brand-marquee-scroll {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
