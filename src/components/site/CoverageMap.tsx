@@ -80,10 +80,10 @@ export function CoverageMap() {
         zoomControl: true,
       }).setView([36.72, -4.55], 9);
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        subdomains: "abcd",
-        maxZoom: 20,
+      // Fondo gris claro de Esri: mantiene el estilo limpio sin depender de una API key.
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri — Sources: Esri, HERE, Garmin, USGS, Intermap, increment P Corp., NRCAN, Esri Japan, METI, Esri China (Hong Kong), OpenStreetMap contributors, and the GIS User Community",
+        maxZoom: 16,
       }).addTo(map);
 
       const status = mapElement.current?.parentElement?.querySelector<HTMLElement>(".coverage-map-status");
