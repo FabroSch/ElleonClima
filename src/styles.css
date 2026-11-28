@@ -30,6 +30,12 @@
  */
 
 @theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-cyan: var(--cyan);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +79,32 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* EL LEON CLIMA palette: navy #07182D, electric blue #087BCB, cyan #18BCE8, gold #F5A623, ice white #F4F7FA */
+  --radius: 0.75rem;
+  --navy: oklch(0.207 0.048 254.7);
+  --navy-foreground: oklch(0.975 0.005 247.9);
+  --brand: oklch(0.569 0.152 248.2);
+  --cyan: oklch(0.739 0.134 223.2);
+  --gold: oklch(0.784 0.159 73);
+  --background: oklch(0.975 0.005 247.9);
+  --foreground: oklch(0.207 0.048 254.7);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.207 0.048 254.7);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.207 0.048 254.7);
+  --primary: oklch(0.207 0.048 254.7);
+  --primary-foreground: oklch(0.975 0.005 247.9);
+  --secondary: oklch(0.945 0.012 248);
+  --secondary-foreground: oklch(0.207 0.048 254.7);
+  --muted: oklch(0.945 0.012 248);
+  --muted-foreground: oklch(0.44 0.035 254);
+  --accent: oklch(0.945 0.012 248);
+  --accent-foreground: oklch(0.207 0.048 254.7);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.905 0.014 250);
+  --input: oklch(0.87 0.018 250);
+  --ring: oklch(0.569 0.152 248.2);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -149,8 +161,77 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Scroll reveal (see src/components/site/Reveal.tsx) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.reveal-ready {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+ * Lion airflow (see src/components/site/BrandMark.tsx).
+ * Particles leave the mouth anchor, travel along --air-angle and fade. Total run: about 1.3s.
+ */
+.airflow {
+  position: absolute;
+  left: var(--mouth-x, 80%);
+  top: var(--mouth-y, 60%);
+  rotate: var(--air-angle, 0deg);
+  pointer-events: none;
+}
+.airflow i {
+  position: absolute;
+  left: 0;
+  top: var(--y, 0px);
+  width: var(--w, 4px);
+  height: var(--h, 4px);
+  border-radius: 9999px;
+  background: var(--c);
+  opacity: 0;
+  animation: airflow 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) 1 both;
+}
+@keyframes airflow {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.4);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--x, 30px)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .airflow {
+    display: none;
+  }
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready {
+    transition: none;
   }
 }

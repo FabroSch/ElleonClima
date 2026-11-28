@@ -1,0 +1,271 @@
+/*
+ * CONTENIDO DEL SITIO — EL LEON CLIMA
+ * ------------------------------------------------------------------
+ * Todo el texto, los datos de contacto, las zonas, las preguntas
+ * frecuentes y la galería se editan aquí. Los componentes solo lo pintan.
+ *
+ * Los campos vacíos ("" o []) ocultan su parte de la página: no los
+ * rellenes con datos inventados.
+ */
+import heroImage from "@/assets/hero.jpg";
+import aboutImage from "@/assets/about.jpg";
+import proyectoConductos from "@/assets/proyecto-conductos.jpg";
+import proyectoZonas from "@/assets/proyecto-zonas.jpg";
+import proyectoSplit from "@/assets/proyecto-split.jpg";
+import proyectoExterior from "@/assets/proyecto-exterior.jpg";
+import proyectoOficina from "@/assets/proyecto-oficina.jpg";
+import proyectoMantenimiento from "@/assets/proyecto-mantenimiento.jpg";
+
+export const brand = {
+  name: "EL LEON CLIMA",
+  tagline: "Aire acondicionado y climatización",
+  /*
+   * LOGO ORIGINAL. Pendiente de recibir los archivos.
+   * symbolSrc: ruta del símbolo del león (solo el símbolo, sin texto).
+   * wordmarkSrc: ruta del logotipo de texto. Si queda vacío se muestra el nombre en texto.
+   */
+  symbolSrc: "",
+  wordmarkSrc: "",
+  /*
+   * Punto de salida del aire (la boca del león) dentro del símbolo, en porcentaje,
+   * y dirección del soplo en grados (0 = hacia la derecha).
+   */
+  airflow: { mouthX: "78%", mouthY: "62%", angle: "-8deg" },
+};
+
+export const contact = {
+  /* Sin datos todavía. Formato teléfono: "+34 600 000 000". WhatsApp: solo dígitos con prefijo, "34600000000". */
+  phone: "",
+  whatsapp: "",
+  email: "",
+  address: "",
+  hours: "",
+};
+
+export const nav = [
+  { label: "Servicios", href: "#servicios" },
+  { label: "Nosotros", href: "#nosotros" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Zonas", href: "#zonas" },
+  { label: "Preguntas", href: "#preguntas" },
+];
+
+export const hero = {
+  eyebrow: "Climatización profesional",
+  title: "El clima de tu casa, bien resuelto.",
+  lead: "Instalamos, mantenemos y reparamos aire acondicionado por conductos, zonificación Airzone y equipos split. Un trabajo limpio, bien planificado y con un presupuesto claro desde el principio.",
+  primaryCta: "Solicitar presupuesto",
+  secondaryCta: "Ver servicios",
+  image: heroImage,
+  imageAlt: "Salón luminoso con una rejilla lineal de climatización integrada en el techo",
+};
+
+export type ServiceIcon = "conductos" | "zonas" | "split" | "mantenimiento" | "reparaciones";
+
+export const services: {
+  icon: ServiceIcon;
+  title: string;
+  description: string;
+  points: string[];
+}[] = [
+  {
+    icon: "conductos",
+    title: "Aire acondicionado por conductos",
+    description:
+      "Climatización integrada en el techo, sin equipos a la vista. Estudiamos la vivienda o el local para dimensionar la máquina y repartir el aire de forma uniforme.",
+    points: ["Estudio de cada estancia", "Rejillas y difusores discretos", "Obra nueva y reformas"],
+  },
+  {
+    icon: "zonas",
+    title: "Zonificación Airzone",
+    description:
+      "Cada habitación con su propia temperatura. Los sistemas de zonas Airzone permiten climatizar solo los espacios que se usan y controlarlo todo desde el termostato o el móvil.",
+    points: ["Control por estancias", "Manejo desde el móvil", "Menos consumo innecesario"],
+  },
+  {
+    icon: "split",
+    title: "Equipos split y multisplit",
+    description:
+      "La solución más directa para una o varias estancias. Te ayudamos a elegir el equipo adecuado y lo instalamos cuidando el recorrido de las tuberías y el acabado.",
+    points: ["Asesoramiento de equipo", "Instalación cuidada", "Frío y calor"],
+  },
+  {
+    icon: "mantenimiento",
+    title: "Mantenimiento",
+    description:
+      "Una revisión periódica alarga la vida del equipo y mantiene el aire limpio. Limpiamos filtros y baterías, revisamos desagües y comprobamos que todo funcione como debe.",
+    points: [
+      "Limpieza de filtros y unidades",
+      "Revisión de desagües",
+      "Comprobación de funcionamiento",
+    ],
+  },
+  {
+    icon: "reparaciones",
+    title: "Reparaciones",
+    description:
+      "Si el equipo no enfría, gotea o hace ruido, localizamos el origen de la avería y te explicamos las opciones antes de intervenir.",
+    points: [
+      "Diagnóstico de averías",
+      "Fugas y pérdidas de agua",
+      "Explicación clara antes de reparar",
+    ],
+  },
+];
+
+export const about = {
+  eyebrow: "Nosotros",
+  title: "Una forma de trabajar cuidada, de principio a fin.",
+  /* Sustituye estos párrafos por la presentación real de la empresa. */
+  paragraphs: [
+    "En EL LEON CLIMA nos dedicamos a la climatización: instalación, mantenimiento y reparación de aire acondicionado en viviendas y locales.",
+    "Creemos que una buena instalación empieza por escuchar. Por eso vemos el espacio, entendemos cómo se usa y proponemos la solución que encaja, sin complicarla más de lo necesario.",
+  ],
+  values: [
+    { title: "Presupuesto claro", text: "Sabes qué se va a hacer y por qué antes de empezar." },
+    { title: "Trabajo limpio", text: "Protegemos el espacio y lo dejamos recogido al terminar." },
+    { title: "Trato directo", text: "Hablas con quien conoce tu instalación." },
+  ],
+  image: aboutImage,
+  imageAlt: "Técnico colocando una rejilla de aire en el techo de una vivienda",
+};
+
+export const gallery = {
+  eyebrow: "Proyectos",
+  title: "Instalaciones que se integran en el espacio.",
+  lead: "Una muestra del tipo de trabajos que realizamos.",
+  /*
+   * Mientras sea true, se avisa de que las fotos son ilustrativas.
+   * Cuando subas fotos de proyectos propios, cámbialas abajo y pon false.
+   */
+  isSample: true,
+  sampleNote:
+    "Imágenes ilustrativas, pendientes de sustituir por fotografías de proyectos propios.",
+  items: [
+    {
+      image: proyectoConductos,
+      alt: "Rejillas de impulsión en el techo de un pasillo",
+      title: "Conductos en vivienda",
+      tag: "Conductos",
+    },
+    {
+      image: proyectoZonas,
+      alt: "Termostato de zona en la pared de un dormitorio",
+      title: "Control por estancias",
+      tag: "Zonificación",
+    },
+    {
+      image: proyectoSplit,
+      alt: "Equipo split en la pared de un dormitorio",
+      title: "Split en dormitorio",
+      tag: "Split",
+    },
+    {
+      image: proyectoExterior,
+      alt: "Unidad exterior instalada en una terraza",
+      title: "Unidad exterior en terraza",
+      tag: "Instalación",
+    },
+    {
+      image: proyectoOficina,
+      alt: "Equipos de cassette en el techo de una oficina",
+      title: "Climatización de oficina",
+      tag: "Locales",
+    },
+    {
+      image: proyectoMantenimiento,
+      alt: "Limpieza del filtro de un equipo split",
+      title: "Limpieza de filtros",
+      tag: "Mantenimiento",
+    },
+  ],
+};
+
+export const process = {
+  eyebrow: "Proceso",
+  title: "Cuatro pasos, sin sorpresas.",
+  steps: [
+    {
+      title: "Nos cuentas qué necesitas",
+      text: "Escríbenos con el tipo de espacio y lo que quieres resolver.",
+    },
+    {
+      title: "Vemos la instalación",
+      text: "Valoramos el espacio y las opciones que mejor encajan.",
+    },
+    {
+      title: "Presupuesto detallado",
+      text: "Recibes una propuesta clara, con los equipos y los trabajos incluidos.",
+    },
+    {
+      title: "Instalación y puesta en marcha",
+      text: "Hacemos el trabajo, comprobamos el funcionamiento y te explicamos el uso.",
+    },
+  ],
+};
+
+export const areas = {
+  eyebrow: "Zonas de servicio",
+  title: "Dónde trabajamos.",
+  /* Añade aquí las localidades reales: ["Localidad 1", "Localidad 2"]. Vacío = se muestra el texto de abajo. */
+  list: [] as string[],
+  emptyText:
+    "Cuéntanos dónde está tu vivienda o local y te confirmamos si podemos atenderte y en qué plazo.",
+  listText: "Atendemos viviendas y locales en estas zonas. Si la tuya no aparece, consúltanos.",
+  cta: "Consultar mi zona",
+};
+
+export const faqs = {
+  eyebrow: "Preguntas frecuentes",
+  title: "Dudas habituales antes de instalar.",
+  items: [
+    {
+      q: "¿Qué sistema me conviene: conductos o split?",
+      a: "Depende de la vivienda. Los conductos climatizan varias estancias con un solo equipo oculto en el techo y requieren falso techo. Los split son más sencillos de instalar y funcionan bien para una o pocas estancias. Lo valoramos contigo viendo el espacio.",
+    },
+    {
+      q: "¿Qué aporta la zonificación Airzone?",
+      a: "Permite fijar una temperatura distinta en cada habitación y apagar las zonas que no se usan, en lugar de climatizar toda la casa a la vez. Se controla desde los termostatos de cada estancia o desde el móvil.",
+    },
+    {
+      q: "¿Se puede añadir zonificación a una instalación de conductos que ya existe?",
+      a: "En muchos casos sí, pero depende del equipo y de cómo estén hechos los conductos. Lo comprobamos antes de proponerte nada.",
+    },
+    {
+      q: "¿Cada cuánto conviene hacer el mantenimiento?",
+      a: "Como referencia, una revisión al año, y limpiar los filtros con más frecuencia en temporada de uso. El fabricante de cada equipo indica sus propias recomendaciones.",
+    },
+    {
+      q: "Mi equipo no enfría o gotea, ¿qué hago?",
+      a: "Apágalo si pierde agua y escríbenos indicando qué ocurre y, si lo sabes, la marca y el modelo. Con esa información podemos orientar mejor la visita.",
+    },
+    {
+      q: "¿Cómo pido un presupuesto?",
+      a: "Rellena el formulario de contacto con el tipo de espacio y lo que necesitas. Cuantos más detalles nos des, más ajustada será la propuesta.",
+    },
+  ],
+};
+
+export const quote = {
+  eyebrow: "Contacto",
+  title: "¿Hablamos de tu instalación?",
+  lead: "Cuéntanos qué necesitas y te preparamos un presupuesto sin compromiso.",
+  serviceOptions: [
+    "Aire acondicionado por conductos",
+    "Zonificación Airzone",
+    "Equipos split",
+    "Mantenimiento",
+    "Reparación",
+    "Otro",
+  ],
+  submit: "Enviar solicitud",
+  /* Se muestra si aún no hay teléfono, WhatsApp ni email configurados arriba. */
+  notConfigured:
+    "El formulario todavía no está conectado a un canal de contacto. Añade un WhatsApp o un email en el contenido del sitio.",
+  opened: "Hemos preparado tu mensaje. Revísalo y envíalo desde la aplicación que se ha abierto.",
+};
+
+export const footer = {
+  note: "Instalación, mantenimiento y reparación de aire acondicionado.",
+};

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visitor-facing copy, contact data, service areas, FAQs and gallery items live in `src/content/site.ts`; components only render it. Why: the owner must be able to edit content in one place.
+- Empty values in `src/content/site.ts` (phone, email, areas, logo) hide or neutralise their UI; never fill them with invented data. Why: the owner forbids invented business facts.
+- Brand colours are tokens in `src/styles.css` (`navy`, `brand`, `cyan`, `gold`); components use those classes, never hex values. Why: one source for the palette.
+- The header logo renders through `src/components/site/BrandMark.tsx`; the lion animation lives there and must respect `prefers-reduced-motion`. Why: the wordmark stays static and the symbol is the only animated part.
+- Quote-request routing is the pure function in `src/lib/quote.ts`, covered by `src/test/quote.test.ts`. Why: the form has no backend and must stay honest when no channel is configured.
