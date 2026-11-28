@@ -144,16 +144,6 @@ export function Hero() {
           </div>
         </div>
         <TrustBadges className="mt-10 sm:mt-12" />
-        <div className="mt-6 overflow-hidden rounded-2xl sm:rounded-3xl">
-          <img
-            src={hero.image}
-            alt={hero.imageAlt}
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-            className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[2/1]"
-          />
-        </div>
       </div>
     </section>
   );
