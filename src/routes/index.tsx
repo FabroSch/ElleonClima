@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/site/Header";
 import { BrandMarquee } from "@/components/site/BrandMarquee";
+import { CoverageMap } from "@/components/site/CoverageMap";
 import {
   About,
   Areas,
@@ -47,6 +48,7 @@ function Index() {
         <Gallery />
         <Process />
         <Areas />
+        <CoverageMap />
         <Faqs />
         <Contact />
       </main>
