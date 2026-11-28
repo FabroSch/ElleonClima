@@ -327,22 +327,23 @@ export function Process() {
               <circle className="process-flow-dot process-flow-dot-delay" cx="365" cy="94" r="4" fill="#ffffff" />
             </svg>
             <p className="relative mt-5 text-center text-xs tracking-[0.18em] text-cyan/80 uppercase">Conexión · Precisión · Puesta en marcha</p>
-          </div>
-        </Reveal>
-
-        <ol className="process-steps mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+          <ol className="process-steps relative mt-5 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {process.steps.map((step, index) => (
-            <li key={step.title} className="process-step rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6" style={{ animationDelay: `${index * 0.45}s` }}>
+            <li key={step.title} className="process-step rounded-xl bg-white/[0.035] p-3 sm:p-4" style={{ animationDelay: `${index * 0.45}s` }}>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold tabular-nums text-cyan">{String(index + 1).padStart(2, "0")}</span>
                 <span className="process-step-line h-px flex-1 bg-white/15" />
                 <span className="size-2 rounded-full bg-cyan/70" />
               </div>
-              <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-foreground/70">{step.text}</p>
+              <h3 className="mt-1 text-sm font-semibold leading-snug">{step.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-navy-foreground/65">{step.text}</p>
             </li>
           ))}
         </ol>
+          </div>
+        </Reveal>
+
+        
       </div>
       <style>{`
         .process-pipe { stroke-dasharray: 12 12; animation: pipeFlow 3s linear infinite; }
