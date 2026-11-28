@@ -7,6 +7,7 @@ import {
   Contact,
   Faqs,
   Footer,
+  FloatingWhatsApp,
   Gallery,
   Hero,
   Process,
@@ -48,6 +49,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
