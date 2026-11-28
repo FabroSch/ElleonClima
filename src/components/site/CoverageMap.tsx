@@ -11,17 +11,17 @@ const normalizeName = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
 
 const costaDelSol = [
-  "Manilva", "Casares", "Estepona", "Benahavís", "Marbella", "Ojén",
+  "Manilva", "Casares", "Estepona", "Benahavís", "Marbella", "Ojén", "Istán",
   "Mijas", "Fuengirola", "Benalmádena", "Torremolinos",
 ];
 
 const malagaAxarquia = [
-  "Málaga", "Rincón de la Victoria", "Totalán", "Moclinejo", "Macharaviaya",
+  "Málaga", "Rincón de la Victoria", "Totalán", "Moclinejo", "Macharaviaya", "Almáchar", "El Borge",
   "Vélez-Málaga", "Algarrobo", "Sayalonga", "Cómpeta", "Canillas de Albaida",
   "Árchez", "Salares", "Sedella", "Canillas de Aceituno", "Alcaucín",
   "La Viñuela", "Periana", "Alfarnate", "Alfarnatejo", "Riogordo",
   "Colmenar", "Comares", "Cútar", "Benamargosa", "Benamocarra",
-  "Iznate", "Arenas", "Árchez", "Torrox", "Nerja", "Frigiliana",
+  "Iznate", "Arenas", "Torrox", "Nerja", "Frigiliana",
 ];
 
 const zoneFor = (name: string) => {
@@ -215,7 +215,7 @@ export function CoverageMap() {
             aria-label="Mapa interactivo de los 103 municipios de Málaga y sus zonas de cobertura de EL LEÓN CLIMA"
           />
           <div className="coverage-map-credit">
-            Límites municipales: Sistema de Información Urbana · Cartografía de entidades territoriales. Fondo: CARTO / OpenStreetMap.
+            Límites municipales: Sistema de Información Urbana (entidades territoriales). Fondo cartográfico: CARTO / OpenStreetMap.
           </div>
           <div className="coverage-map-outside">
             <span>¿Tu localidad está fuera de estas zonas?</span>
