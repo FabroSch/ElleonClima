@@ -15,7 +15,7 @@ import {
 
 const title = "EL LEON CLIMA — Aire acondicionado por conductos, Airzone y split";
 const description =
-  "Instalación, mantenimiento y reparación de aire acondicionado: conductos, zonificación Airzone y equipos split. Solicita tu presupuesto.";
+  "Instalación, mantenimiento y reparación de aire acondicionado: conductos, zonificación Airzone y equipos split en la Costa del Sol y Málaga. Solicita tu presupuesto.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).

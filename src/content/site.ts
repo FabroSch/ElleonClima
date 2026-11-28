@@ -35,9 +35,9 @@ export const brand = {
 };
 
 export const contact = {
-  /* Sin datos todavía. Formato teléfono: "+34 600 000 000". WhatsApp: solo dígitos con prefijo, "34600000000". */
-  phone: "",
-  whatsapp: "",
+  /* Formato teléfono: "+34 600 000 000". WhatsApp: solo dígitos con prefijo, "34600000000". */
+  phone: "+34 663 35 59 44",
+  whatsapp: "34663355944",
   email: "",
   address: "",
   hours: "",
@@ -53,7 +53,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Climatización profesional",
+  eyebrow: "Climatización profesional · Costa del Sol",
   title: "El clima de tu casa, bien resuelto.",
   lead: "Instalamos, mantenemos y reparamos aire acondicionado por conductos, zonificación Airzone y equipos split. Un trabajo limpio, bien planificado y con un presupuesto claro desde el principio.",
   primaryCta: "Solicitar presupuesto",
@@ -210,10 +210,11 @@ export const areas = {
   eyebrow: "Zonas de servicio",
   title: "Dónde trabajamos.",
   /* Añade aquí las localidades reales: ["Localidad 1", "Localidad 2"]. Vacío = se muestra el texto de abajo. */
-  list: [] as string[],
+  list: ["Costa del Sol", "Málaga y alrededores"] as string[],
   emptyText:
     "Cuéntanos dónde está tu vivienda o local y te confirmamos si podemos atenderte y en qué plazo.",
-  listText: "Atendemos viviendas y locales en estas zonas. Si la tuya no aparece, consúltanos.",
+  listText:
+    "Trabajamos en toda la Costa del Sol y alrededores, en la provincia de Málaga. Si tienes dudas sobre tu localidad, consúltanos.",
   cta: "Consultar mi zona",
 };
 
