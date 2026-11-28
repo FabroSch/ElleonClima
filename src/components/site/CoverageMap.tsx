@@ -7,25 +7,35 @@ declare global {
   }
 }
 
-const coveragePlaces = [
-  "Manilva",
-  "Casares",
-  "Estepona",
-  "Marbella",
-  "Mijas",
-  "Fuengirola",
-  "Benalmádena",
-  "Torremolinos",
-  "Málaga",
-  "Rincón de la Victoria",
-  "Vélez-Málaga",
-  "Algarrobo",
-  "Torrox",
-  "Nerja",
-];
-
 const normalizeName = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+
+const costaDelSol = [
+  "Manilva", "Casares", "Estepona", "Benahavís", "Marbella", "Ojén",
+  "Mijas", "Fuengirola", "Benalmádena", "Torremolinos",
+];
+
+const malagaAxarquia = [
+  "Málaga", "Rincón de la Victoria", "Totalán", "Moclinejo", "Macharaviaya",
+  "Vélez-Málaga", "Algarrobo", "Sayalonga", "Cómpeta", "Canillas de Albaida",
+  "Árchez", "Salares", "Sedella", "Canillas de Aceituno", "Alcaucín",
+  "La Viñuela", "Periana", "Alfarnate", "Alfarnatejo", "Riogordo",
+  "Colmenar", "Comares", "Cútar", "Benamargosa", "Benamocarra",
+  "Iznate", "Arenas", "Árchez", "Torrox", "Nerja", "Frigiliana",
+];
+
+const zoneFor = (name: string) => {
+  const normalized = normalizeName(name);
+  if (costaDelSol.some((place) => normalizeName(place) === normalized)) return "costa";
+  if (malagaAxarquia.some((place) => normalizeName(place) === normalized)) return "axarquia";
+  return "interior";
+};
+
+const zoneStyle: Record<string, { color: string; fillColor: string }> = {
+  costa: { color: "#14558A", fillColor: "#4A9ED8" },
+  axarquia: { color: "#087B91", fillColor: "#70C7D2" },
+  interior: { color: "#526F9B", fillColor: "#A9BEDB" },
+};
 
 export function CoverageMap() {
   const mapElement = useRef<HTMLDivElement>(null);
@@ -68,88 +78,105 @@ export function CoverageMap() {
       map = L.map(mapElement.current, {
         scrollWheelZoom: false,
         zoomControl: true,
-      }).setView([36.67, -4.55], 9);
+      }).setView([36.72, -4.55], 9);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
-        maxZoom: 19,
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: "abcd",
+        maxZoom: 20,
       }).addTo(map);
 
       const status = mapElement.current?.parentElement?.querySelector<HTMLElement>(".coverage-map-status");
-      if (status) status.textContent = "Cargando límites municipales…";
+      if (status) status.textContent = "Cargando los 103 municipios de Málaga…";
 
-      const namesSql = coveragePlaces.map((name) => "'" + name.replace(/'/g, "''") + "'").join(",");
+      // Servicio público de entidades territoriales (capa municipal, NUTS 3 Málaga = ES617).
       const params = new URLSearchParams({
-        where: "NATLEVNAME = 'Municipio' AND NAMEUNIT IN (" + namesSql + ")",
-        outFields: "NAMEUNIT,NATLEVNAME",
+        where: "CODNUT3 = 'ES617'",
+        outFields: "NAMEUNIT,CODNUT3,CodINE",
         returnGeometry: "true",
         outSR: "4326",
         f: "geojson",
       });
-      const endpoint = "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/muni/FeatureServer/0/query?" + params.toString();
+      const endpoint = "https://mapas.fomento.gob.es/arcgis/rest/services/SIU/ENTIDADES_TERRITORIALES_EGRN/MapServer/4/query?" + params.toString();
       const response = await fetch(endpoint);
       if (!response.ok) throw new Error("No se pudieron descargar los límites municipales");
       const geojson = await response.json();
       if (cancelled) return;
 
       if (!geojson?.features?.length) {
-        throw new Error("El servicio cartográfico no devolvió los municipios de cobertura");
+        throw new Error("El servicio cartográfico no devolvió los municipios de Málaga");
       }
 
-      const wantedNames = new Set(coveragePlaces.map(normalizeName));
-      const features = geojson.features.filter((feature: any) => {
-        const name = feature?.properties?.NAMEUNIT;
-        return typeof name === "string" && wantedNames.has(normalizeName(name));
-      });
-
       const whatsappLink = (name: string) => {
-        const message = encodeURIComponent(
-          "Hola, quisiera solicitar un servicio de climatización en " + name + ".",
-        );
+        const message = encodeURIComponent("Hola, quisiera solicitar un servicio de climatización en " + name + ".");
         return "https://wa.me/" + contact.whatsapp + "?text=" + message;
       };
 
-      const boundaries = L.geoJSON(
-        { ...geojson, features },
-        {
-          style: () => ({
-            color: "#14558A",
-            weight: 2,
+      const boundaries = L.geoJSON(geojson, {
+        style: (feature: any) => {
+          const name = String(feature?.properties?.NAMEUNIT ?? "");
+          const zone = zoneFor(name);
+          return {
+            color: zoneStyle[zone].color,
+            weight: 1.35,
             opacity: 1,
-            fillColor: "#4A9ED8",
-            fillOpacity: 0.62,
-          }),
-          onEachFeature: (feature: any, layer: any) => {
-            const name = String(feature?.properties?.NAMEUNIT ?? "Localidad");
-            const popup = '<div class="coverage-map-popup">' +
-              '<strong>' + name + '</strong>' +
-              '<span>Zona de cobertura de EL LEÓN CLIMA</span>' +
-              '<a href="' + whatsappLink(name) + '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' +
-              '</div>';
-            layer.bindPopup(popup);
-            layer.on({
-              mouseover: (event: any) => {
-                event.target.setStyle({
-                  color: "#083B67",
-                  weight: 3,
-                  fillColor: "#1687D0",
-                  fillOpacity: 0.82,
-                });
-                event.target.bringToFront();
-              },
-              mouseout: (event: any) => boundaries.resetStyle(event.target),
-            });
-          },
+            fillColor: zoneStyle[zone].fillColor,
+            fillOpacity: 0.58,
+          };
         },
-      ).addTo(map);
+        onEachFeature: (feature: any, layer: any) => {
+          const name = String(feature?.properties?.NAMEUNIT ?? "Localidad");
+          const zone = zoneFor(name);
+          const zoneLabel = zone === "costa" ? "Costa del Sol" : zone === "axarquia" ? "Málaga y Axarquía" : "Interior de Málaga";
+          const popup = '<div class="coverage-map-popup">' +
+            '<strong>' + name + '</strong>' +
+            '<span>' + zoneLabel + ' · EL LEÓN CLIMA</span>' +
+            '<a href="' + whatsappLink(name) + '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' +
+            '</div>';
+          layer.bindPopup(popup);
+          layer.bindTooltip(name, {
+            permanent: true,
+            direction: "center",
+            className: "coverage-map-label",
+            opacity: 1,
+          });
+          layer.on({
+            mouseover: (event: any) => {
+              event.target.setStyle({
+                color: "#062F50",
+                weight: 2.8,
+                fillColor: "#1687D0",
+                fillOpacity: 0.84,
+              });
+              event.target.bringToFront();
+            },
+            mouseout: (event: any) => boundaries.resetStyle(event.target),
+          });
+        },
+      }).addTo(map);
 
-      if (features.length) {
-        map.fitBounds(boundaries.getBounds(), { padding: [24, 24] });
-      }
+      // Campanillas es un distrito de Málaga capital, no un municipio independiente.
+      const campanillas = L.circleMarker([36.72, -4.55], {
+        radius: 4,
+        color: "#073B63",
+        weight: 1.5,
+        fillColor: "#FFFFFF",
+        fillOpacity: 1,
+      }).addTo(map);
+      campanillas.bindTooltip("Campanillas", {
+        permanent: true,
+        direction: "right",
+        className: "coverage-map-label coverage-map-label-district",
+      });
+      campanillas.bindPopup(
+        '<div class="coverage-map-popup"><strong>Campanillas</strong><span>Distrito de Málaga capital</span><a href="' +
+        whatsappLink("Campanillas, Málaga") +
+        '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div>',
+      );
+
+      map.fitBounds(boundaries.getBounds(), { padding: [24, 24], maxZoom: 9.4 });
       if (status) {
-        status.textContent = features.length === coveragePlaces.length
-          ? "Seleccioná un municipio para consultar por WhatsApp"
-          : "Seleccioná una localidad para consultar por WhatsApp";
+        status.textContent = geojson.features.length + " municipios · Seleccioná una localidad para consultar por WhatsApp";
       }
     };
 
@@ -173,6 +200,11 @@ export function CoverageMap() {
             <p>Dónde trabajamos</p>
             <span>Explorá las zonas de servicio y seleccioná tu municipio.</span>
           </div>
+          <div className="coverage-map-legend" aria-label="Zonas de cobertura">
+            <span><i className="legend-costa" />Costa del Sol</span>
+            <span><i className="legend-axarquia" />Málaga y Axarquía</span>
+            <span><i className="legend-interior" />Interior de Málaga</span>
+          </div>
           <div className="coverage-map-status" role="status" aria-live="polite">
             Preparando mapa…
           </div>
@@ -180,10 +212,10 @@ export function CoverageMap() {
             ref={mapElement}
             className="coverage-map-canvas"
             role="application"
-            aria-label="Mapa interactivo de los municipios de cobertura de EL LEÓN CLIMA en Málaga y Costa del Sol"
+            aria-label="Mapa interactivo de los 103 municipios de Málaga y sus zonas de cobertura de EL LEÓN CLIMA"
           />
           <div className="coverage-map-credit">
-            Límites municipales: datos cartográficos basados en el IGN · BDLJE CC-BY 4.0
+            Límites municipales: Sistema de Información Urbana · Cartografía de entidades territoriales. Fondo: CARTO / OpenStreetMap.
           </div>
           <div className="coverage-map-outside">
             <span>¿Tu localidad está fuera de estas zonas?</span>
@@ -198,10 +230,40 @@ export function CoverageMap() {
               box-shadow: 0 18px 50px rgba(7, 24, 45, .08);
             }
             .coverage-map-heading { padding: 26px 28px 10px; }
+            .coverage-map-heading p { margin: 0; color: #07182D; font-size: 18px; font-weight: 700; }
+            .coverage-map-heading span { display: block; margin-top: 5px; color: #526b82; font-size: 13px; }
+            .coverage-map-legend {
+              display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 10px 28px 14px;
+              color: #526b82; font-size: 11px; font-weight: 600;
+            }
+            .coverage-map-legend span { display: inline-flex; align-items: center; gap: 7px; }
+            .coverage-map-legend i { width: 10px; height: 10px; display: inline-block; border-radius: 3px; }
+            .legend-costa { background: #4A9ED8; }
+            .legend-axarquia { background: #70C7D2; }
+            .legend-interior { background: #A9BEDB; }
+            .coverage-map-status { padding: 0 28px 14px; color: #14558A; font-size: 12px; font-weight: 600; }
+            .coverage-map-canvas { width: 100%; height: 540px; background: #e8f3fa; z-index: 0; }
+            .coverage-map-label {
+              border: 0 !important; background: rgba(255,255,255,.82) !important;
+              box-shadow: 0 1px 3px rgba(10,40,65,.16) !important; border-radius: 4px !important;
+              color: #173c59 !important; font-size: 9px !important; font-weight: 700 !important;
+              padding: 2px 4px !important; white-space: nowrap;
+            }
+            .coverage-map-label:before { display: none !important; }
+            .coverage-map-label-district { color: #075b99 !important; font-size: 10px !important; }
+            .coverage-map-popup { display: grid; gap: 6px; min-width: 190px; color: #07182D; }
+            .coverage-map-popup strong { font-size: 15px; }
+            .coverage-map-popup span { color: #647b90; font-size: 12px; }
+            .coverage-map-popup a {
+              display: inline-block; margin-top: 7px; border-radius: 999px; background: #087BCB;
+              padding: 10px 14px; color: white !important; text-align: center; text-decoration: none;
+              font-size: 12px; font-weight: 700;
+            }
+            .coverage-map-popup a:hover { background: #075b99; }
+            .coverage-map-credit { padding: 10px 16px; color: #71869a; background: #f3f9fe; font-size: 10px; text-align: right; }
             .coverage-map-outside {
               display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-              gap: 12px; padding: 18px 26px 22px; background: #f3f9fe;
-              color: #526b82; font-size: 13px;
+              gap: 12px; padding: 18px 26px 22px; background: #f3f9fe; color: #526b82; font-size: 13px;
             }
             .coverage-map-outside a {
               display: inline-flex; align-items: center; gap: 9px; border-radius: 999px;
@@ -209,63 +271,12 @@ export function CoverageMap() {
               font-size: 12px; font-weight: 700; transition: background .2s, transform .2s;
             }
             .coverage-map-outside a:hover { background: #075b99; transform: translateY(-1px); }
-            .coverage-map-heading p {
-              margin: 0;
-              color: #07182D;
-              font-size: 18px;
-              font-weight: 700;
-            }
-            .coverage-map-heading span {
-              display: block;
-              margin-top: 5px;
-              color: #526b82;
-              font-size: 13px;
-            }
-            .coverage-map-status {
-              padding: 0 28px 14px;
-              color: #14558A;
-              font-size: 12px;
-              font-weight: 600;
-            }
-            .coverage-map-canvas {
-              width: 100%;
-              height: 500px;
-              background: #dceefa;
-              z-index: 0;
-            }
-            .coverage-map-popup {
-              display: grid;
-              gap: 6px;
-              min-width: 190px;
-              color: #07182D;
-            }
-            .coverage-map-popup strong { font-size: 15px; }
-            .coverage-map-popup span { color: #647b90; font-size: 12px; }
-            .coverage-map-popup a {
-              display: inline-block;
-              margin-top: 7px;
-              border-radius: 999px;
-              background: #087BCB;
-              padding: 10px 14px;
-              color: white !important;
-              text-align: center;
-              text-decoration: none;
-              font-size: 12px;
-              font-weight: 700;
-            }
-            .coverage-map-popup a:hover { background: #075b99; }
-            .coverage-map-credit {
-              padding: 10px 16px;
-              color: #71869a;
-              background: #f3f9fe;
-              font-size: 10px;
-              text-align: right;
-            }
             @media (max-width: 640px) {
               .coverage-map-heading { padding: 22px 18px 10px; }
-              .coverage-map-outside { padding: 16px 18px 20px; }
+              .coverage-map-legend { padding: 10px 18px 14px; gap: 8px 12px; font-size: 10px; }
               .coverage-map-status { padding: 0 18px 12px; }
-              .coverage-map-canvas { height: 390px; }
+              .coverage-map-canvas { height: 420px; }
+              .coverage-map-outside { padding: 16px 18px 20px; }
             }
           `}</style>
         </div>
