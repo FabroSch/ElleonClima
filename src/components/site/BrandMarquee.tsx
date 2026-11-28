@@ -1,15 +1,15 @@
 const brands = [
-  { name: "Daikin", src: "https://cdn.simpleicons.org/daikin" },
-  { name: "Mitsubishi Electric", src: "https://cdn.simpleicons.org/mitsubishielectric" },
-  { name: "Fujitsu", src: "https://cdn.simpleicons.org/fujitsu" },
-  { name: "LG", src: "https://cdn.simpleicons.org/lg" },
-  { name: "Samsung", src: "https://cdn.simpleicons.org/samsung" },
-  { name: "Airzone", src: "" },
-  { name: "Johnson", src: "" },
-  { name: "Midea", src: "https://cdn.simpleicons.org/midea" },
-  { name: "SkyLuxe", src: "" },
-  { name: "Haier", src: "https://cdn.simpleicons.org/haier" },
-  { name: "Toshiba", src: "https://cdn.simpleicons.org/toshiba" },
+  { name: "Daikin", src: "/images/daikin.png" },
+  { name: "Mitsubishi Electric", src: "/images/mitsubishi-electric.png" },
+  { name: "Fujitsu", src: "/images/fujitsu.png" },
+  { name: "LG", src: "/images/lg.png.png" },
+  { name: "Samsung", src: "/images/samsung.png" },
+  { name: "Airzone", src: "/images/airzone.png" },
+  { name: "Johnson", src: "/images/johnson.png.png" },
+  { name: "Midea", src: "/images/midea.png.png" },
+  { name: "SkyLuxe", src: "/images/skyluxe.png" },
+  { name: "Haier", src: "/images/haier.png.png" },
+  { name: "Toshiba", src: "/images/toshiba.png.png" },
 ];
 
 export function BrandMarquee() {
@@ -39,7 +39,6 @@ export function BrandMarquee() {
                 loading="lazy"
                 src={brand.src}
                 onError={(event) => { event.currentTarget.hidden = true; }}
-                hidden={!brand.src}
               />
               <span className="brand-marquee__fallback">{brand.name}</span>
             </div>
@@ -89,7 +88,6 @@ export function BrandMarquee() {
           opacity: 0;
           pointer-events: none;
         }
-        .brand-marquee__logo[hidden] { display: none; }
         .brand-marquee__item:has(.brand-marquee__logo[hidden]) .brand-marquee__fallback { opacity: 1; }
         @keyframes brand-marquee-scroll {
           from { transform: translateX(0); }
