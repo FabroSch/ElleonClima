@@ -124,6 +124,8 @@ export function CoverageMap() {
   }, []);
 
   return (
+    <section id="mapa-cobertura" className="scroll-mt-14 py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
     <div className="coverage-map-shell">
       <div className="coverage-map-heading">
         <p>Áreas de cobertura</p>
