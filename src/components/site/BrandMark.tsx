@@ -36,20 +36,20 @@ export function BrandMark() {
       aria-label={`${brand.name}, inicio`}
       onMouseEnter={() => setRun((value) => value + 1)}
     >
-      <span className="relative h-10 w-9 shrink-0">
+      <span className="relative h-14 w-12 shrink-0">
         {brand.symbolSrc ? (
           <img
             src={brand.symbolSrc}
             alt=""
             width={774}
             height={861}
-            className="h-10 w-9 object-contain"
+            className="h-14 w-12 object-contain"
           />
         ) : (
           <span
             data-logo-placeholder
             title="Espacio reservado para el símbolo original del león"
-            className="flex size-9 items-center justify-center rounded-md border border-dashed border-brand/60 text-[8px] font-semibold tracking-wider text-brand"
+            className="flex size-12 items-center justify-center rounded-md border border-dashed border-brand/60 text-[8px] font-semibold tracking-wider text-brand"
           >
             LOGO
           </span>
@@ -89,7 +89,7 @@ export function BrandMark() {
           alt={brand.name}
           width={909}
           height={221}
-          className="h-7 w-auto"
+          className="h-9 w-auto"
         />
       ) : (
         <span className="truncate text-[15px] font-semibold tracking-[0.08em] text-foreground">
