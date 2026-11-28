@@ -54,8 +54,8 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Climatización profesional · Costa del Sol",
-  title: "El clima de tu casa, bien resuelto.",
-  lead: "Instalamos, mantenemos y reparamos aire acondicionado por conductos, zonificación Airzone y equipos split. Un trabajo limpio, bien planificado y con un presupuesto claro desde el principio.",
+  title: "Más de 20 años climatizando hogares y espacios.",
+  lead: "Especialistas en aire acondicionado por conductos, sistemas Airzone e instalaciones de climatización. Realizamos instalaciones, mantenimiento y reparación de equipos de aire acondicionado.",
   primaryCta: "Solicitar presupuesto",
   secondaryCta: "Ver servicios",
   image: heroImage,
@@ -63,6 +63,11 @@ export const hero = {
 };
 
 export type ServiceIcon = "conductos" | "zonas" | "split" | "mantenimiento" | "reparaciones";
+
+export const servicesIntro = {
+  eyebrow: "Especialidades",
+  title: "Especialistas en conductos, Airzone y todo tipo de instalaciones.",
+};
 
 export const services: {
   icon: ServiceIcon;
@@ -72,46 +77,43 @@ export const services: {
 }[] = [
   {
     icon: "conductos",
-    title: "Aire acondicionado por conductos",
+    title: "Especialistas en conductos y Airzone",
     description:
-      "Climatización integrada en el techo, sin equipos a la vista. Estudiamos la vivienda o el local para dimensionar la máquina y repartir el aire de forma uniforme.",
-    points: ["Estudio de cada estancia", "Rejillas y difusores discretos", "Obra nueva y reformas"],
-  },
-  {
-    icon: "zonas",
-    title: "Zonificación Airzone",
-    description:
-      "Cada habitación con su propia temperatura. Los sistemas de zonas Airzone permiten climatizar solo los espacios que se usan y controlarlo todo desde el termostato o el móvil.",
-    points: ["Control por estancias", "Manejo desde el móvil", "Menos consumo innecesario"],
+      "Instalación de sistemas de climatización por conductos y soluciones de zonificación Airzone para controlar la temperatura de cada estancia.",
+    points: ["Climatización por conductos", "Zonificación Airzone", "Temperatura por estancia"],
   },
   {
     icon: "split",
-    title: "Equipos split y multisplit",
+    title: "Instalaciones de aire acondicionado",
     description:
-      "La solución más directa para una o varias estancias. Te ayudamos a elegir el equipo adecuado y lo instalamos cuidando el recorrido de las tuberías y el acabado.",
-    points: ["Asesoramiento de equipo", "Instalación cuidada", "Frío y calor"],
-  },
-  {
-    icon: "mantenimiento",
-    title: "Mantenimiento",
-    description:
-      "Una revisión periódica alarga la vida del equipo y mantiene el aire limpio. Limpiamos filtros y baterías, revisamos desagües y comprobamos que todo funcione como debe.",
-    points: [
-      "Limpieza de filtros y unidades",
-      "Revisión de desagües",
-      "Comprobación de funcionamiento",
-    ],
+      "Instalación de equipos split, multisplit, conductos y diferentes soluciones de climatización adaptadas a cada espacio.",
+    points: ["Equipos split", "Equipos multisplit", "Soluciones a medida de cada espacio"],
   },
   {
     icon: "reparaciones",
-    title: "Reparaciones",
+    title: "Mantenimiento y reparación",
     description:
-      "Si el equipo no enfría, gotea o hace ruido, localizamos el origen de la avería y te explicamos las opciones antes de intervenir.",
-    points: [
-      "Diagnóstico de averías",
-      "Fugas y pérdidas de agua",
-      "Explicación clara antes de reparar",
-    ],
+      "Mantenimiento preventivo, revisión, diagnóstico y reparación de sistemas de aire acondicionado.",
+    points: ["Mantenimiento preventivo", "Revisión y diagnóstico", "Reparación de equipos"],
+  },
+];
+
+/*
+ * ELEMENTOS DE CONFIANZA. Aparecen en la portada y en la sección Nosotros.
+ * No amplíes el alcance de la certificación más allá de lo que la empresa pueda acreditar.
+ */
+export type TrustIcon = "experiencia" | "rite";
+
+export const trust: { icon: TrustIcon; headline: string; text: string }[] = [
+  {
+    icon: "experiencia",
+    headline: "+20 años de experiencia",
+    text: "Más de dos décadas de experiencia en el sector de la climatización y el aire acondicionado.",
+  },
+  {
+    icon: "rite",
+    headline: "Certificación RITE",
+    text: "Profesionales con la certificación RITE correspondiente: formación y habilitación en instalaciones térmicas.",
   },
 ];
 
@@ -120,7 +122,7 @@ export const about = {
   title: "Una forma de trabajar cuidada, de principio a fin.",
   /* Sustituye estos párrafos por la presentación real de la empresa. */
   paragraphs: [
-    "En EL LEON CLIMA nos dedicamos a la climatización: instalación, mantenimiento y reparación de aire acondicionado en viviendas y locales.",
+    "En EL LEON CLIMA llevamos más de 20 años dedicados a la climatización: instalación, mantenimiento y reparación de aire acondicionado en hogares y espacios de todo tipo.",
     "Creemos que una buena instalación empieza por escuchar. Por eso vemos el espacio, entendemos cómo se usa y proponemos la solución que encaja, sin complicarla más de lo necesario.",
   ],
   values: [

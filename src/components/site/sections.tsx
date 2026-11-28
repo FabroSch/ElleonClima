@@ -1,6 +1,8 @@
 import {
   AirVent,
   ArrowRight,
+  Award,
+  BadgeCheck,
   CalendarCheck,
   Check,
   Mail,
@@ -33,7 +35,10 @@ import {
   process,
   quote,
   services,
+  servicesIntro,
+  trust,
   type ServiceIcon,
+  type TrustIcon,
 } from "@/content/site";
 
 import { QuoteForm } from "./QuoteForm";
@@ -66,6 +71,41 @@ function Heading({ children }: { children: ReactNode }) {
     <h2 className="mt-5 max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
       {children}
     </h2>
+  );
+}
+
+const trustIcons: Record<TrustIcon, LucideIcon> = {
+  experiencia: Award,
+  rite: BadgeCheck,
+};
+
+/** The two trust badges: years of experience and RITE certification. */
+function TrustBadges({ className = "" }: { className?: string }) {
+  return (
+    <ul className={`grid gap-4 sm:grid-cols-2 ${className}`}>
+      {trust.map((item, index) => {
+        const Icon = trustIcons[item.icon];
+        return (
+          <li key={item.headline}>
+            <Reveal delay={index * 120} className="h-full">
+              <div className="group flex h-full items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors duration-300 hover:border-brand/50 sm:p-6">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-gold transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+                  <Icon className="size-6" strokeWidth={1.6} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
+                    {item.headline}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {item.text}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -102,7 +142,8 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <div className="mt-12 overflow-hidden rounded-2xl sm:mt-16 sm:rounded-3xl">
+        <TrustBadges className="mt-10 sm:mt-12" />
+        <div className="mt-6 overflow-hidden rounded-2xl sm:rounded-3xl">
           <img
             src={hero.image}
             alt={hero.imageAlt}
@@ -122,8 +163,8 @@ export function Services() {
     <section id="servicios" className={section}>
       <div className={container}>
         <Reveal>
-          <Eyebrow>Servicios</Eyebrow>
-          <Heading>Todo lo que necesita tu climatización.</Heading>
+          <Eyebrow>{servicesIntro.eyebrow}</Eyebrow>
+          <Heading>{servicesIntro.title}</Heading>
         </Reveal>
         <ul className="mt-12 border-t border-border sm:mt-16">
           {services.map((service, index) => {
@@ -185,7 +226,8 @@ export function About() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <dl className="mt-10 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
+          <TrustBadges className="mt-9 [&_div.group]:bg-background" />
+          <dl className="mt-9 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
             {about.values.map((value) => (
               <div key={value.title}>
                 <dt className="font-semibold">{value.title}</dt>
