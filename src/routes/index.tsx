@@ -5,7 +5,6 @@ import { BrandMarquee } from "@/components/site/BrandMarquee";
 import { CoverageMap } from "@/components/site/CoverageMap";
 import {
   About,
-  Areas,
   Contact,
   Faqs,
   Footer,
@@ -47,7 +46,6 @@ function Index() {
         <About />
         <Gallery />
         <Process />
-        <Areas />
         <CoverageMap />
         <Faqs />
         <Contact />
