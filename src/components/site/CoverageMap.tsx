@@ -19,7 +19,7 @@ const malagaAxarquia = [
   "Málaga", "Rincón de la Victoria", "Totalán", "Moclinejo", "Macharaviaya", "Almáchar", "El Borge",
   "Vélez-Málaga", "Algarrobo", "Sayalonga", "Cómpeta", "Canillas de Albaida",
   "Árchez", "Salares", "Sedella", "Canillas de Aceituno", "Alcaucín",
-  "La Viñuela", "Periana", "Alfarnate", "Alfarnatejo", "Riogordo",
+  "Viñuela", "Periana", "Alfarnate", "Alfarnatejo", "Riogordo",
   "Colmenar", "Comares", "Cútar", "Benamargosa", "Benamocarra",
   "Iznate", "Arenas", "Torrox", "Nerja", "Frigiliana",
 ];
