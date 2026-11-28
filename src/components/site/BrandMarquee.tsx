@@ -7,7 +7,7 @@ const brands = [
   { name: "Airzone", src: "/images/airzone.png.png" },
   { name: "Johnson", src: "/images/johnson.png.png" },
   { name: "Midea", src: "/images/midea.png.png" },
-  { name: "SkyLuxe", src: "/images/skyluxe.png.png" },
+  { name: "SkyLuxe", src: "/images/skyluxe.pnG.png" },
   { name: "Haier", src: "/images/haier.png.png" },
   { name: "Toshiba", src: "/images/toshiba.png.png" },
 ];
