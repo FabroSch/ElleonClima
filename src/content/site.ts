@@ -7,6 +7,8 @@
  * Los campos vacíos ("" o []) ocultan su parte de la página: no los
  * rellenes con datos inventados.
  */
+import symbolAsset from "@/assets/el-leon-clima-simbolo.png.asset.json";
+import wordmarkAsset from "@/assets/el-leon-clima-texto.png.asset.json";
 import heroImage from "@/assets/hero.jpg";
 import aboutImage from "@/assets/about.jpg";
 import proyectoConductos from "@/assets/proyecto-conductos.jpg";
@@ -20,17 +22,16 @@ export const brand = {
   name: "EL LEON CLIMA",
   tagline: "Aire acondicionado y climatización",
   /*
-   * LOGO ORIGINAL. Pendiente de recibir los archivos.
-   * symbolSrc: ruta del símbolo del león (solo el símbolo, sin texto).
-   * wordmarkSrc: ruta del logotipo de texto. Si queda vacío se muestra el nombre en texto.
+   * LOGO ORIGINAL (recortes exactos del archivo subido, con el fondo blanco retirado).
+   * symbol: el león, sin texto. wordmark: el texto "EL LEON CLIMA".
    */
-  symbolSrc: "",
-  wordmarkSrc: "",
+  symbolSrc: symbolAsset.url,
+  wordmarkSrc: wordmarkAsset.url,
   /*
-   * Punto de salida del aire (la boca del león) dentro del símbolo, en porcentaje,
-   * y dirección del soplo en grados (0 = hacia la derecha).
+   * Punto de salida del aire (la boca del león, que mira a la izquierda) dentro del símbolo,
+   * en porcentaje, y dirección del soplo en grados (180 = hacia la izquierda).
    */
-  airflow: { mouthX: "78%", mouthY: "62%", angle: "-8deg" },
+  airflow: { mouthX: "6%", mouthY: "62%", angle: "172deg" },
 };
 
 export const contact = {

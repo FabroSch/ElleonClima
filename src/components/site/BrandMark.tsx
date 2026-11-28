@@ -5,11 +5,10 @@ import { brand } from "@/content/site";
 /*
  * Logo de cabecera: símbolo del león (animado) + logotipo de texto (estático).
  *
- * ESTADO: ESPACIO RESERVADO. Los archivos originales del logo aún no están en el proyecto,
- * así que no se dibuja ningún león. Al añadirlos en src/content/site.ts (brand.symbolSrc),
- * se muestran tal cual, sin modificar.
+ * El símbolo y el texto son recortes exactos del logo original (src/content/site.ts).
+ * No se redibujan ni se deforman.
  *
- * ANIMACIÓN DE LA BOCA (pendiente de SVG por capas):
+ * ANIMACIÓN DE LA BOCA — ESPACIO RESERVADO (pendiente de SVG por capas):
  * abrir la boca exige un SVG del símbolo con la mandíbula en un grupo propio (por ejemplo
  * <g id="mandibula">). Con una imagen plana no se deforma nada: solo se emite el soplo de
  * aire desde el punto brand.airflow. Cuando exista el SVG por capas, se incrusta aquí y la
@@ -17,13 +16,13 @@ import { brand } from "@/content/site";
  */
 
 const particles = [
-  { c: "var(--cyan)", w: 5, h: 5, y: -2, x: 34, d: 0 },
-  { c: "var(--brand)", w: 4, h: 4, y: 4, x: 42, d: 0.06 },
-  { c: "var(--cyan)", w: 12, h: 2, y: -6, x: 38, d: 0.1 },
-  { c: "var(--gold)", w: 3, h: 3, y: 1, x: 30, d: 0.16 },
-  { c: "var(--brand)", w: 10, h: 2, y: 6, x: 46, d: 0.2 },
-  { c: "var(--cyan)", w: 3, h: 3, y: -4, x: 50, d: 0.26 },
-  { c: "var(--cyan)", w: 4, h: 4, y: 3, x: 36, d: 0.3 },
+  { c: "var(--cyan)", w: 5, h: 5, y: -2, x: 20, d: 0 },
+  { c: "var(--brand)", w: 4, h: 4, y: 4, x: 26, d: 0.06 },
+  { c: "var(--cyan)", w: 12, h: 2, y: -6, x: 22, d: 0.1 },
+  { c: "var(--gold)", w: 3, h: 3, y: 1, x: 16, d: 0.16 },
+  { c: "var(--brand)", w: 10, h: 2, y: 6, x: 28, d: 0.2 },
+  { c: "var(--cyan)", w: 3, h: 3, y: -4, x: 30, d: 0.26 },
+  { c: "var(--cyan)", w: 4, h: 4, y: 3, x: 18, d: 0.3 },
 ];
 
 export function BrandMark() {
@@ -37,14 +36,14 @@ export function BrandMark() {
       aria-label={`${brand.name}, inicio`}
       onMouseEnter={() => setRun((value) => value + 1)}
     >
-      <span className="relative size-9 shrink-0">
+      <span className="relative h-10 w-9 shrink-0">
         {brand.symbolSrc ? (
           <img
             src={brand.symbolSrc}
             alt=""
-            width={36}
-            height={36}
-            className="size-9 object-contain"
+            width={774}
+            height={861}
+            className="h-10 w-9 object-contain"
           />
         ) : (
           <span
@@ -85,7 +84,13 @@ export function BrandMark() {
         </span>
       </span>
       {brand.wordmarkSrc ? (
-        <img src={brand.wordmarkSrc} alt={brand.name} height={20} className="h-5 w-auto" />
+        <img
+          src={brand.wordmarkSrc}
+          alt={brand.name}
+          width={909}
+          height={221}
+          className="h-7 w-auto"
+        />
       ) : (
         <span className="truncate text-[15px] font-semibold tracking-[0.08em] text-foreground">
           {brand.name}
