@@ -166,12 +166,12 @@ export function CoverageMap() {
   }, []);
 
   return (
-    <section id="mapa-cobertura" className="scroll-mt-14 py-10 sm:py-14">
+    <section id="zonas" className="scroll-mt-14 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="coverage-map-shell">
           <div className="coverage-map-heading">
-            <p>Áreas de cobertura</p>
-            <span>Seleccioná un municipio para consultar por tu instalación</span>
+            <p>Dónde trabajamos</p>
+            <span>Explorá las zonas de servicio y seleccioná tu municipio.</span>
           </div>
           <div className="coverage-map-status" role="status" aria-live="polite">
             Preparando mapa…
@@ -194,6 +194,17 @@ export function CoverageMap() {
               box-shadow: 0 18px 50px rgba(7, 24, 45, .08);
             }
             .coverage-map-heading { padding: 26px 28px 10px; }
+            .coverage-map-outside {
+              display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+              gap: 12px; padding: 18px 26px 22px; background: #f3f9fe;
+              color: #526b82; font-size: 13px;
+            }
+            .coverage-map-outside a {
+              display: inline-flex; align-items: center; gap: 9px; border-radius: 999px;
+              background: #087BCB; padding: 11px 17px; color: white; text-decoration: none;
+              font-size: 12px; font-weight: 700; transition: background .2s, transform .2s;
+            }
+            .coverage-map-outside a:hover { background: #075b99; transform: translateY(-1px); }
             .coverage-map-heading p {
               margin: 0;
               color: #07182D;
@@ -248,6 +259,7 @@ export function CoverageMap() {
             }
             @media (max-width: 640px) {
               .coverage-map-heading { padding: 22px 18px 10px; }
+              .coverage-map-outside { padding: 16px 18px 20px; }
               .coverage-map-status { padding: 0 18px 12px; }
               .coverage-map-canvas { height: 390px; }
             }
