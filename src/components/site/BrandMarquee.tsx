@@ -4,10 +4,10 @@ const brands = [
   { name: "Fujitsu", src: "https://cdn.simpleicons.org/fujitsu" },
   { name: "LG", src: "https://cdn.simpleicons.org/lg" },
   { name: "Samsung", src: "https://cdn.simpleicons.org/samsung" },
-  { name: "Airzone", src: "https://cdn.simpleicons.org/airzone" },
+  { name: "Airzone", src: "" },
   { name: "Johnson", src: "" },
   { name: "Midea", src: "https://cdn.simpleicons.org/midea" },
-  { name: "SkyLuxe", src: "https://skyluxe.es/favicon.ico" },
+  { name: "SkyLuxe", src: "" },
   { name: "Haier", src: "https://cdn.simpleicons.org/haier" },
   { name: "Toshiba", src: "https://cdn.simpleicons.org/toshiba" },
 ];
