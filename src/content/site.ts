@@ -23,8 +23,8 @@ export const brand = {
    * LOGO ORIGINAL (recortes exactos del archivo subido, con el fondo blanco retirado).
    * symbol: el león, sin texto. wordmark: el texto "EL LEON CLIMA".
    */
-  symbolSrc: "/images/el-leon-clima-simbolo.png",
-wordmarkSrc: "/images/el-leon-clima-texto.png",
+  symbolSrc: "/images/el-leon-clima-simbolo.png.png",
+wordmarkSrc: "/images/el-leon-clima-texto.png.png",
   /*
    * Punto de salida del aire (la boca del león, que mira a la izquierda) dentro del símbolo,
    * en porcentaje, y dirección del soplo en grados (180 = hacia la izquierda).
