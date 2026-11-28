@@ -7,7 +7,6 @@ import {
   Check,
   Mail,
   Instagram,
-  MessageCircle,
   MapPin,
   Phone,
   SlidersHorizontal,
