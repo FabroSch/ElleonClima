@@ -7,8 +7,6 @@
  * Los campos vacíos ("" o []) ocultan su parte de la página: no los
  * rellenes con datos inventados.
  */
-import symbolAsset from "@/assets/el-leon-clima-simbolo.png.asset.json";
-import wordmarkAsset from "@/assets/el-leon-clima-texto.png.asset.json";
 import heroImage from "@/assets/hero.jpg";
 import aboutImage from "@/assets/about.jpg";
 import proyectoConductos from "@/assets/proyecto-conductos.jpg";
@@ -25,8 +23,8 @@ export const brand = {
    * LOGO ORIGINAL (recortes exactos del archivo subido, con el fondo blanco retirado).
    * symbol: el león, sin texto. wordmark: el texto "EL LEON CLIMA".
    */
-  symbolSrc: symbolAsset.url,
-  wordmarkSrc: wordmarkAsset.url,
+  symbolSrc: "/images/el-leon-clima-simbolo.png",
+wordmarkSrc: "/images/el-leon-clima-texto.png",
   /*
    * Punto de salida del aire (la boca del león, que mira a la izquierda) dentro del símbolo,
    * en porcentaje, y dirección del soplo en grados (180 = hacia la izquierda).
