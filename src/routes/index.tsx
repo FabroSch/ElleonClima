@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/site/Header";
+import { BrandMarquee } from "@/components/site/BrandMarquee";
 import {
   About,
   Areas,
@@ -40,6 +41,7 @@ function Index() {
       <Header />
       <main>
         <Hero />
+        <BrandMarquee />
         <Services />
         <About />
         <Gallery />
