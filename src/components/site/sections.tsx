@@ -6,6 +6,8 @@ import {
   CalendarCheck,
   Check,
   Mail,
+  Instagram,
+  MessageCircle,
   MapPin,
   Phone,
   SlidersHorizontal,
@@ -452,10 +454,24 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p>
-          © {new Date().getFullYear()} {brand.name}
-        </p>
+        <div className="flex items-center gap-4">
+          <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de EL LEON CLIMA" className="inline-flex items-center gap-2 hover:text-foreground">
+            <Instagram className="size-4" /> Instagram
+          </a>
+          <p>© {new Date().getFullYear()} {brand.name}</p>
+        </div>
       </div>
     </footer>
+  );
+}
+
+
+/** Floating WhatsApp shortcut available throughout the site. */
+export function FloatingWhatsApp() {
+  const message = encodeURIComponent("Hola, quisiera solicitar información sobre vuestros servicios de climatización.");
+  return (
+    <a href={`https://wa.me/${contact.whatsapp}?text=${message}`} target="_blank" rel="noreferrer" aria-label="Contactar con EL LEON CLIMA por WhatsApp" className="fixed right-5 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]">
+      <MessageCircle className="size-7" strokeWidth={2.2} />
+    </a>
   );
 }
