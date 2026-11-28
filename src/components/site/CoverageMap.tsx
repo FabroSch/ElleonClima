@@ -224,5 +224,7 @@ export function CoverageMap() {
         }
       `}</style>
     </div>
+      </div>
+    </section>
   );
 }
