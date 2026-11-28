@@ -43,6 +43,11 @@ export const contact = {
   hours: "",
 };
 
+export const social = {
+  instagram: "https://www.instagram.com/elleonclima/",
+  facebook: "",
+};
+
 export const nav = [
   { label: "Servicios", href: "#servicios" },
   { label: "Nosotros", href: "#nosotros" },
