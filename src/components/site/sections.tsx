@@ -14,7 +14,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import {
   Accordion,
@@ -157,39 +157,35 @@ export function Services() {
           <Eyebrow>{servicesIntro.eyebrow}</Eyebrow>
           <Heading>{servicesIntro.title}</Heading>
         </Reveal>
-        <ul className="mt-12 border-t border-border sm:mt-16">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = serviceIcons[service.icon];
             return (
-              <li key={service.title} className="border-b border-border">
-                <Reveal className="grid gap-5 py-9 lg:grid-cols-12 lg:gap-10 lg:py-11">
-                  <div className="flex items-start gap-4 lg:col-span-5">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-brand ring-1 ring-border">
-                      <Icon className="size-5" strokeWidth={1.6} />
+              <Reveal key={service.title} delay={index * 100} className="h-full">
+                <article className="group relative flex h-full min-h-[350px] flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/10 sm:p-7">
+                  <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-cyan/10 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:bg-brand/15" />
+                  <div className="relative flex items-center justify-between">
+                    <span className="flex size-14 items-center justify-center rounded-2xl bg-navy text-cyan shadow-lg shadow-navy/15 transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110">
+                      <Icon className="size-7" strokeWidth={1.6} />
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-muted-foreground tabular-nums">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="mt-1 text-xl font-semibold tracking-tight">{service.title}</h3>
-                    </div>
+                    <span className="text-sm font-semibold tracking-[0.2em] text-muted-foreground/60">{String(index + 1).padStart(2, "0")}</span>
                   </div>
-                  <p className="leading-relaxed text-muted-foreground lg:col-span-4">
-                    {service.description}
-                  </p>
-                  <ul className="grid gap-2.5 text-sm lg:col-span-3">
+                  <h3 className="relative mt-8 text-xl font-semibold leading-snug tracking-tight">{service.title}</h3>
+                  <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                  <ul className="relative mt-auto grid gap-2.5 pt-6 text-sm">
                     {service.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 size-4 shrink-0 text-cyan" />
+                      <li key={point} className="flex items-center gap-2.5">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-cyan/15 text-brand"><Check className="size-3" /></span>
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
-                </Reveal>
-              </li>
+                  <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-cyan to-brand transition-all duration-500 group-hover:w-full" />
+                </article>
+              </Reveal>
             );
           })}
-        </ul>
+        </div>
       </div>
     </section>
   );
@@ -243,113 +239,155 @@ export function Gallery() {
           <Heading>{gallery.title}</Heading>
           <p className="mt-4 max-w-xl text-muted-foreground">{gallery.lead}</p>
         </Reveal>
-        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {gallery.items.map((item, index) => (
             <li key={item.title}>
               <Reveal delay={(index % 3) * 80}>
-                <figure className="group">
-                  <div className="overflow-hidden rounded-xl">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      width={1536}
-                      height={1024}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
-                    />
-                  </div>
-                  <figcaption className="mt-4 flex items-baseline justify-between gap-4">
-                    <span className="min-w-0 font-medium">{item.title}</span>
-                    <span className="shrink-0 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                      {item.tag}
-                    </span>
+                <figure className="group relative isolate overflow-hidden rounded-2xl bg-navy shadow-sm">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width={1536}
+                    height={1024}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071a2d]/95 via-[#071a2d]/15 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-100" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white transition-transform duration-500 group-hover:translate-y-0 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                    <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-cyan uppercase backdrop-blur-sm">{item.tag}</span>
+                    <h3 className="mt-3 text-lg font-semibold leading-tight">{item.title}</h3>
+                    <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-white/80">{item.description}</p>
                   </figcaption>
+                  <span className="pointer-events-none absolute right-4 top-4 flex size-9 items-center justify-center rounded-full border border-white/35 bg-black/15 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
+                    <ArrowRight className="-rotate-45 size-4" />
+                  </span>
                 </figure>
               </Reveal>
             </li>
           ))}
         </ul>
-
       </div>
     </section>
   );
 }
 
-export function Process() {
+function ProcessScene({ step }: { step: number }) {
   return (
-    <section id="proceso" className={`${section} overflow-hidden bg-navy text-navy-foreground`}>
+    <svg key={step} viewBox="0 0 520 260" role="img" aria-label={"Ilustración animada del paso " + (step + 1)} className="process-scene mx-auto block w-full max-w-2xl">
+      <defs>
+        <linearGradient id="sceneBlue" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor="#79e3ff" />
+          <stop offset="100%" stopColor="#4a9ed5" />
+        </linearGradient>
+      </defs>
+      <circle cx="260" cy="130" r="104" fill="#123653" opacity=".55" />
+      <circle cx="260" cy="130" r="78" fill="none" stroke="#6bd8f3" strokeOpacity=".16" strokeDasharray="4 9" />
+      {step === 0 && (
+        <g className="scene-float">
+          <path d="M142 113 260 40l118 73v99H142z" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+          <path d="M222 212v-62h76v62" fill="#0c2943" stroke="#8abbd4" strokeWidth="2" />
+          <rect x="184" y="98" width="152" height="28" rx="14" fill="#eaf8ff" />
+          <path d="M201 112h118" stroke="#a9c5d5" strokeWidth="3" strokeLinecap="round" />
+          <path d="M328 69h72a18 18 0 0 1 18 18v22a18 18 0 0 1-18 18h-20l-17 16v-16h-35a18 18 0 0 1-18-18V87a18 18 0 0 1 18-18Z" fill="url(#sceneBlue)" />
+          <circle cx="350" cy="98" r="4" fill="#0b2943" /><circle cx="370" cy="98" r="4" fill="#0b2943" /><circle cx="390" cy="98" r="4" fill="#0b2943" />
+          <path d="M160 180h-26m26 12h-18M360 180h26m-26 12h18" stroke="#79e3ff" strokeWidth="3" strokeLinecap="round" className="scene-flow" />
+        </g>
+      )}
+      {step === 1 && (
+        <g>
+          <g className="scene-float">
+            <rect x="70" y="65" width="160" height="38" rx="12" fill="#eaf8ff" stroke="#8abbd4" strokeWidth="2" />
+            <path d="M85 94h130" stroke="#a9c5d5" strokeWidth="3" strokeLinecap="round" />
+            <text x="150" y="55" fill="#c8eafa" fontSize="11" textAnchor="middle">UNIDAD INTERIOR</text>
+          </g>
+          <g className="scene-float" style={{ animationDelay: ".5s" }}>
+            <rect x="310" y="74" width="132" height="132" rx="18" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+            <circle cx="376" cy="139" r="43" fill="none" stroke="#b9d8e8" strokeWidth="3" />
+            <circle cx="376" cy="139" r="7" fill="#79dff7" />
+            <path d="M376 132c-17-31-5-38 5-33 10 5 4 22 2 34M383 139c31-17 38-5 33 5-5 10-22 4-34 2M376 146c17 31 5 38-5 33-10-5-4-22-2-34M369 139c-31 17-38 5-33-5 5-10 22-4 34-2" fill="#79dff7" />
+            <text x="376" y="225" fill="#c8eafa" fontSize="11" textAnchor="middle">UNIDAD EXTERIOR</text>
+          </g>
+          <path className="scene-flow" d="M230 85h38q20 0 20 20v40q0 20 20 20h2" fill="none" stroke="#79e3ff" strokeWidth="4" strokeLinecap="round" />
+          <path className="scene-flow" d="M230 97h24q12 0 12 12v26q0 12 12 12h32" fill="none" stroke="#d4f4ff" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      )}
+      {step === 2 && (
+        <g className="scene-float">
+          <path d="M170 43h145l42 42v133H170z" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+          <path d="M315 43v43h42" fill="#245477" stroke="#8abbd4" strokeWidth="2" />
+          <path d="M198 112h126M198 139h104M198 166h115" stroke="#a9c5d5" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="202" cy="84" r="13" fill="#79e3ff" />
+          <path d="m196 84 4 4 8-9" fill="none" stroke="#0b2943" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="282" y="178" width="48" height="22" rx="11" fill="#79e3ff" />
+          <text x="306" y="193" fontSize="10" fontWeight="700" fill="#0b2943" textAnchor="middle">OK</text>
+        </g>
+      )}
+      {step === 3 && (
+        <g className="scene-float">
+          <rect x="155" y="45" width="210" height="175" rx="20" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+          <rect x="183" y="70" width="154" height="22" rx="8" fill="#eaf8ff" opacity=".95" />
+          <path d="M187 120h110M187 145h85M187 170h94" stroke="#a9c5d5" strokeWidth="5" strokeLinecap="round" />
+          <circle className="scene-pulse" cx="335" cy="184" r="34" fill="#79e3ff" />
+          <path d="m319 184 11 11 22-25" fill="none" stroke="#0b2943" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export function Process() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveStep((current) => (current + 1) % process.steps.length);
+    }, 4800);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const step = process.steps[activeStep];
+
+  return (
+    <section id="proceso" className={section + " overflow-hidden bg-navy text-navy-foreground"}>
       <div className={container}>
+        <Reveal>
+          <Eyebrow onDark>{process.eyebrow}</Eyebrow>
+          <Heading>{process.title}</Heading>
+          <p className="mt-4 max-w-xl leading-relaxed text-navy-foreground/65">Te acompañamos desde la primera consulta hasta la puesta en marcha de tu instalación.</p>
+        </Reveal>
         <Reveal className="mt-12 sm:mt-16">
-          <div className="process-illustration relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b223b] px-5 py-8 sm:px-10 sm:py-10">
-            <div className="relative z-10 mx-auto mb-5 max-w-2xl text-center">
-              <Eyebrow onDark>{process.eyebrow}</Eyebrow>
-              <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-balance sm:text-2xl">{process.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-navy-foreground/65">Cada etapa cuenta para que el equipo funcione de forma eficiente y segura.</p>
-            </div>
-            <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
-              <div className="absolute -top-24 left-1/4 size-64 rounded-full bg-cyan/20 blur-3xl" />
-              <div className="absolute -right-16 -bottom-28 size-72 rounded-full bg-brand/30 blur-3xl" />
-            </div>
-            <svg viewBox="0 0 900 250" role="img" aria-label="Unidad interior y unidad exterior de aire acondicionado conectadas por tuberías" className="relative mx-auto block w-full max-w-4xl">
-              <defs>
-                <linearGradient id="processPipe" x1="0" x2="1">
-                  <stop offset="0%" stopColor="#54c8e8" />
-                  <stop offset="100%" stopColor="#7baee8" />
-                </linearGradient>
-              </defs>
-              <g fill="none" stroke="#d7e9f5" strokeWidth="2">
-                <rect x="95" y="46" width="270" height="62" rx="18" fill="#163a5a" />
-                <path d="M118 87h224" stroke="#6b879f" strokeWidth="1.5" />
-                <path d="M128 62h195" stroke="#e6f4fb" strokeWidth="3" strokeLinecap="round" />
-                <rect x="592" y="65" width="195" height="135" rx="18" fill="#163a5a" />
-                <circle cx="690" cy="132" r="48" stroke="#8fb5ce" />
-                <circle cx="690" cy="132" r="8" fill="#8fb5ce" />
-                <path d="M690 124c-10-25-3-31 6-29 12 3 8 19 2 31M698 132c25-10 31-3 29 6-3 12-19 8-31 2M690 140c10 25 3 31-6 29-12-3-8-19-2-31M682 132c-25 10-31 3-29-6 3-12 19-8 31-2" fill="#8fb5ce" stroke="none" />
-                <path d="M615 184h150" stroke="#6b879f" />
-              </g>
-              <path className="process-pipe" d="M365 77h85q24 0 24 24v66q0 24 24 24h94" fill="none" stroke="url(#processPipe)" strokeWidth="5" strokeLinecap="round" />
-              <path className="process-pipe process-pipe-delay" d="M365 94h58q18 0 18 18v48q0 18 18 18h133" fill="none" stroke="#8fb5ce" strokeWidth="2" strokeLinecap="round" />
-              <g fill="#c5e9f7" fontSize="13" fontFamily="Manrope, sans-serif" textAnchor="middle">
-                <text x="230" y="137">UNIDAD INTERIOR</text>
-                <text x="690" y="222">UNIDAD EXTERIOR</text>
-              </g>
-              <circle className="process-flow-dot" cx="365" cy="77" r="5" fill="#7ee7ff" />
-              <circle className="process-flow-dot process-flow-dot-delay" cx="365" cy="94" r="4" fill="#ffffff" />
-            </svg>
-            <p className="relative mt-5 text-center text-xs tracking-[0.18em] text-cyan/80 uppercase">Conexión · Precisión · Puesta en marcha</p>
-          <ol className="process-steps relative mt-5 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-          {process.steps.map((step, index) => (
-            <li key={step.title} className="process-step rounded-xl bg-white/[0.035] p-3 sm:p-4" style={{ animationDelay: `${index * 0.45}s` }}>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-semibold tabular-nums text-cyan">{String(index + 1).padStart(2, "0")}</span>
-                <span className="process-step-line h-px flex-1 bg-white/15" />
-                <span className="size-2 rounded-full bg-cyan/70" />
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b223b] px-5 py-8 shadow-2xl shadow-black/10 sm:px-10 sm:py-10">
+            <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-cyan/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-brand/20 blur-3xl" />
+            <div className="relative z-10 grid items-center gap-7 lg:grid-cols-2 lg:gap-10">
+              <div className="min-w-0">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-bold tracking-[0.2em] text-cyan">PASO {String(activeStep + 1).padStart(2, "0")}</span>
+                  <span className="h-px flex-1 bg-white/15" />
+                  <span className="text-xs text-white/45">04 / 04</span>
+                </div>
+                <h3 key={step.title} className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">{step.title}</h3>
+                <p key={step.text} className="mt-4 max-w-md text-base leading-relaxed text-white/65">{step.text}</p>
+                <div className="mt-8 h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div className="process-progress h-full rounded-full bg-gradient-to-r from-cyan to-brand" style={{ width: (((activeStep + 1) / process.steps.length) * 100) + "%" }} />
+                </div>
+                <div className="mt-6 grid grid-cols-4 gap-2">
+                  {process.steps.map((item, index) => (
+                    <button key={item.title} type="button" onClick={() => setActiveStep(index)} aria-label={"Ver paso " + (index + 1) + ": " + item.title} aria-current={activeStep === index ? "step" : undefined} className={"rounded-xl border px-2 py-3 text-left transition-all duration-300 " + (activeStep === index ? "border-cyan/60 bg-cyan/10 text-white" : "border-white/10 bg-white/[0.03] text-white/45 hover:border-white/30 hover:text-white/80")}>
+                      <span className="block text-xs font-bold">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="mt-1 hidden text-[10px] leading-tight sm:block">{["Consulta", "Visita", "Propuesta", "Instalación"][index]}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <h3 className="mt-1 text-sm font-semibold leading-snug">{step.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-navy-foreground/65">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+              <div className="relative flex min-h-[240px] items-center justify-center rounded-2xl border border-white/5 bg-white/[0.025] px-2 py-4 sm:min-h-[290px]">
+                <ProcessScene step={activeStep} />
+                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] text-cyan/65 uppercase">El León Clima · Costa del Sol</span>
+              </div>
+            </div>
           </div>
         </Reveal>
-
-        
       </div>
-      <style>{`
-        .process-pipe { stroke-dasharray: 12 12; animation: pipeFlow 3s linear infinite; }
-        .process-pipe-delay { animation-duration: 4.5s; animation-direction: reverse; }
-        .process-flow-dot { animation: flowDot 4s ease-in-out infinite; }
-        .process-flow-dot-delay { animation-delay: 1.8s; }
-        .process-step { opacity: 0; transform: translateY(14px); animation: processStepIn .8s ease-out forwards; }
-        .process-step-line { transform-origin: left; animation: processLine 1.1s ease-out both; animation-delay: inherit; }
-        @keyframes pipeFlow { to { stroke-dashoffset: -48; } }
-        @keyframes flowDot { 0%, 100% { transform: translate(0,0); opacity: .4; } 50% { transform: translate(210px,110px); opacity: 1; } }
-        @keyframes processStepIn { to { opacity: 1; transform: translateY(0); } }
-        @keyframes processLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        @media (prefers-reduced-motion: reduce) {
-          .process-pipe, .process-flow-dot, .process-step, .process-step-line { animation: none !important; opacity: 1; transform: none; }
-        }
-      `}</style>
     </section>
   );
 }
