@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import type { PointerEvent } from "react";
+
 const brands = [
   { name: "Daikin", src: "/images/daikin.png.png" },
   { name: "Mitsubishi Electric", src: "/images/mitsubishi-electric.png.png" },
@@ -14,6 +17,24 @@ const brands = [
 
 export function BrandMarquee() {
   const repeatedBrands = [...brands, ...brands];
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    drag.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft, moved: false };
+    viewport.setPointerCapture(event.pointerId);
+  };
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const viewport = viewportRef.current;
+    if (!viewport || !drag.current.active) return;
+    const distance = event.clientX - drag.current.startX;
+    if (Math.abs(distance) > 4) drag.current.moved = true;
+    if (drag.current.moved) viewport.scrollLeft = drag.current.scrollLeft - distance;
+  };
+  const stopDragging = () => { drag.current.active = false; };
 
   return (
     <section
@@ -25,7 +46,7 @@ export function BrandMarquee() {
           Trabajamos con las mejores marcas
         </p>
       </div>
-      <div className="brand-marquee__viewport">
+      <div ref={viewportRef} className="brand-marquee__viewport" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={stopDragging} onPointerCancel={stopDragging} onLostPointerCapture={stopDragging} aria-label="Desliza para explorar las marcas">
         <div className="brand-marquee__track">
           {repeatedBrands.map((brand, index) => (
             <div
@@ -46,28 +67,29 @@ export function BrandMarquee() {
         </div>
       </div>
       <style>{`
-        .brand-marquee__viewport { overflow: hidden; width: 100%; }
+        .brand-marquee__viewport { overflow-x: auto; overflow-y: hidden; width: 100%; scrollbar-width: none; cursor: grab; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+        .brand-marquee__viewport::-webkit-scrollbar { display: none; }
+        .brand-marquee__viewport:active { cursor: grabbing; }
         .brand-marquee__track {
           display: flex;
           width: max-content;
           align-items: center;
           animation: brand-marquee-scroll 38s linear infinite;
         }
-        .brand-marquee__viewport:hover .brand-marquee__track { animation-play-state: paused; }
         .brand-marquee__item {
           position: relative;
           display: flex;
           width: 190px;
-          height: 54px;
+          height: 66px;
           flex: 0 0 190px;
           align-items: center;
           justify-content: center;
-          padding: 0 30px;
+          padding: 0 22px;
         }
         .brand-marquee__logo {
           display: block;
           width: 100%;
-          height: 42px;
+          height: 56px;
           object-fit: contain;
           filter: none;
           opacity: .92;
@@ -98,8 +120,8 @@ export function BrandMarquee() {
         }
         @media (max-width: 640px) {
           .brand-marquee { padding-top: 22px; padding-bottom: 22px; }
-          .brand-marquee__item { width: 150px; flex-basis: 150px; padding: 0 22px; }
-          .brand-marquee__logo { height: 36px; }
+          .brand-marquee__item { width: 160px; flex-basis: 160px; height: 62px; padding: 0 18px; }
+          .brand-marquee__logo { height: 50px; }
         }
       `}</style>
     </section>
