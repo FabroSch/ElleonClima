@@ -214,7 +214,7 @@ export function About() {
             ))}
           </div>
           <TrustBadges className="mt-9 [&_div.group]:bg-background" />
-          <dl className="mt-9 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
+          <dl className="mt-9 grid gap-3 sm:grid-cols-3">
             {about.values.map((value) => (
               <div key={value.title}>
                 <dt className="font-semibold">{value.title}</dt>
@@ -575,12 +575,12 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Contactar con ElLeon Clima por WhatsApp"
-      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#25D366] px-0 text-white shadow-lg transition-all duration-300 hover:w-44 hover:justify-start hover:px-4 hover:shadow-xl focus-visible:w-44 focus-visible:justify-start focus-visible:px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
+      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#25D366] px-0 text-white shadow-lg transition-all duration-300 hover:w-44 hover:shadow-xl focus-visible:w-44 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none relative size-7 shrink-0 fill-white opacity-100">
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 fill-white transition-all duration-300 group-hover:left-4 group-hover:translate-x-0">
         <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-3.78.99 1.01-3.68-.25-.4a10.5 10.5 0 1 1 8.81 4.77Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" />
       </svg>
-      <span className="whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
+      <span className="absolute left-14 whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
     </a>
   );
 }
