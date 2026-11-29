@@ -32,7 +32,7 @@ export function BrandMark() {
   return (
     <a
       href="#inicio"
-      className="group flex min-w-0 items-center gap-1.5"
+      className="group flex min-w-0 items-center gap-0"
       aria-label={`${brand.name}, inicio`}
       onMouseEnter={() => setRun((value) => value + 1)}
     >
@@ -84,7 +84,7 @@ export function BrandMark() {
           alt={brand.name}
           width={909}
           height={221}
-          className="h-10 w-auto sm:h-12"
+          className="-ml-1.5 h-10 w-auto sm:h-12"
         />
       ) : (
         <span className="truncate text-[15px] font-semibold tracking-[0.08em] text-foreground">
