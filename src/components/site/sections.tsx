@@ -216,9 +216,10 @@ export function About() {
           <TrustBadges className="mt-9 [&_div.group]:bg-background" />
           <dl className="mt-9 grid gap-3 sm:grid-cols-3">
             {about.values.map((value) => (
-              <div key={value.title}>
-                <dt className="font-semibold">{value.title}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              <div key={value.title} className="group rounded-2xl border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 sm:p-5">
+                <dt className="text-base font-bold tracking-tight text-foreground sm:text-lg">{value.title}</dt>
+                <span aria-hidden="true" className="mt-3 block h-1 w-9 rounded-full bg-gradient-to-r from-cyan to-brand transition-all duration-300 group-hover:w-14" />
+                <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {value.text}
                 </dd>
               </div>
