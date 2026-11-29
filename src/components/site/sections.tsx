@@ -581,7 +581,7 @@ export function FloatingWhatsApp() {
       <span className="absolute inset-0 z-10 flex items-center justify-center transition-all duration-300 group-hover:justify-start group-hover:pl-4 group-focus-visible:justify-start group-focus-visible:pl-4">
         <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 shrink-0" fill="none">
           <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 27.8l6.2-1.6A12 12 0 1 0 16 3.5Z" stroke="white" strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M12.1 10.2c-.4-.8-.8-.8-1.2-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.6s1.5 4.1 1.7 4.4c.2.3 2.9 4.6 7.1 6.2 3.5 1.4 4.2 1.1 5 .9.8-.1 2.5-1 2.8-2 .4-1 .4-1.8.2-2-.1-.2-.4-.3-.9-.5l-2.7-1.3c-.4-.2-.7-.3-1 .2-.3.5-1.1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-1.9-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.7-.8c.2-.2.3-.4.5-.7.1-.3.1-.5 0-.7l-1.2-2.8Z" fill="white" transform="translate(2 -1)" />
+          <path d="M12.1 10.2c-.4-.8-.8-.8-1.2-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.6s1.5 4.1 1.7 4.4c.2.3 2.9 4.6 7.1 6.2 3.5 1.4 4.2 1.1 5 .9.8-.1 2.5-1 2.8-2 .4-1 .4-1.8.2-2-.1-.2-.4-.3-.9-.5l-2.7-1.3c-.4-.2-.7-.3-1 .2-.3.5-1.1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-1.9-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.7-.8c.2-.2.3-.4.5-.7.1-.3.1-.5 0-.7l-1.2-2.8Z" fill="white" transform="translate(5 4) scale(.72)" />
         </svg>
       </span>
       <span className="absolute left-[3.5rem] z-10 whitespace-nowrap text-sm font-bold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
