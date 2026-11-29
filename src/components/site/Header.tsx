@@ -42,16 +42,20 @@ export function Header() {
             <SheetContent side="right" className="w-72 bg-background">
               <SheetTitle className="text-sm font-semibold tracking-[0.08em]">Menú</SheetTitle>
               <nav aria-label="Móvil" className="mt-6 flex flex-col">
-                {nav.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="border-b border-border py-3.5 text-base font-medium text-foreground"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                {nav.map((item, index) => {
+                  const Icon = navIcons[index] ?? Wind;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-3 border-b border-border py-3.5 text-base font-medium text-foreground transition-colors hover:text-brand"
+                    >
+                      <Icon className="size-4 text-brand" />
+                      {item.label}
+                    </a>
+                  );
+                })}
               </nav>
               <Button asChild className="mt-6 w-full rounded-full shadow-none">
                 <a href="#contacto" onClick={() => setOpen(false)}>
