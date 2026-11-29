@@ -79,7 +79,7 @@
 }
 
 :root {
-  /* EL LEON CLIMA palette: navy #07182D, electric blue #087BCB, cyan #18BCE8, gold #F5A623, ice white #F4F7FA */
+  /* ElLeon Clima palette: navy #07182D, electric blue #087BCB, cyan #18BCE8, gold #F5A623, ice white #F4F7FA */
   --radius: 0.75rem;
   --navy: oklch(0.207 0.048 254.7);
   --navy-foreground: oklch(0.975 0.005 247.9);
