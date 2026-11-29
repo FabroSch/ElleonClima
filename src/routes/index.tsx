@@ -15,7 +15,7 @@ import {
   Services,
 } from "@/components/site/sections";
 
-const title = "EL LEON CLIMA — Aire acondicionado por conductos, Airzone y split";
+const title = "ElLeon Clima — Aire acondicionado por conductos, Airzone y split";
 const description =
   "Más de 20 años de experiencia y certificación RITE. Especialistas en aire acondicionado por conductos, Airzone, instalaciones, mantenimiento y reparación en la Costa del Sol y Málaga.";
 
