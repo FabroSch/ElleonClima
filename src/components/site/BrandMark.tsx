@@ -15,14 +15,14 @@ import { brand } from "@/content/site";
  * mandíbula rota unos grados durante la misma animación de 1,2 s.
  */
 
-const particles = [
-  { c: "var(--cyan)", w: 5, h: 5, y: -2, x: 20, d: 0 },
-  { c: "var(--brand)", w: 4, h: 4, y: 4, x: 26, d: 0.06 },
-  { c: "var(--cyan)", w: 12, h: 2, y: -6, x: 22, d: 0.1 },
-  { c: "var(--gold)", w: 3, h: 3, y: 1, x: 16, d: 0.16 },
-  { c: "var(--brand)", w: 10, h: 2, y: 6, x: 28, d: 0.2 },
-  { c: "var(--cyan)", w: 3, h: 3, y: -4, x: 30, d: 0.26 },
-  { c: "var(--cyan)", w: 4, h: 4, y: 3, x: 18, d: 0.3 },
+const snowflakes = [
+  { x: 34, y: -7, delay: 0, duration: 1.15, size: 12, drift: 38 },
+  { x: 25, y: 4, delay: 0.08, duration: 1.35, size: 9, drift: 48 },
+  { x: 43, y: -2, delay: 0.16, duration: 1.05, size: 14, drift: 32 },
+  { x: 18, y: 8, delay: 0.22, duration: 1.4, size: 8, drift: 42 },
+  { x: 31, y: 12, delay: 0.3, duration: 1.2, size: 11, drift: 54 },
+  { x: 48, y: 7, delay: 0.38, duration: 1.3, size: 10, drift: 44 },
+  { x: 13, y: -5, delay: 0.44, duration: 1.1, size: 7, drift: 36 },
 ];
 
 export function BrandMark() {
@@ -32,18 +32,18 @@ export function BrandMark() {
   return (
     <a
       href="#inicio"
-      className="group flex min-w-0 items-center gap-2.5"
+      className="group flex min-w-0 items-center gap-1.5"
       aria-label={`${brand.name}, inicio`}
       onMouseEnter={() => setRun((value) => value + 1)}
     >
-      <span className="relative h-14 w-12 shrink-0">
+      <span className="relative h-[4.5rem] w-[3.75rem] shrink-0 sm:h-20 sm:w-[4.1rem]">
         {brand.symbolSrc ? (
           <img
             src={brand.symbolSrc}
             alt=""
             width={774}
             height={861}
-            className="h-14 w-12 object-contain"
+            className="h-full w-full object-contain"
           />
         ) : (
           <span
@@ -66,20 +66,15 @@ export function BrandMark() {
             } as CSSProperties
           }
         >
-          {particles.map((p, index) => (
-            <i
-              key={index}
-              style={
-                {
-                  "--c": p.c,
-                  "--w": `${p.w}px`,
-                  "--h": `${p.h}px`,
-                  "--y": `${p.y}px`,
-                  "--x": `${p.x}px`,
-                  "--d": `${p.d}s`,
-                } as CSSProperties
-              }
-            />
+          {snowflakes.map((flake, index) => (
+            <i key={index} className="airflow-snowflake" aria-hidden="true" style={{
+              "--snow-y": flake.y + "px",
+              "--snow-x": flake.x + "px",
+              "--snow-drift": flake.drift + "px",
+              "--snow-delay": flake.delay + "s",
+              "--snow-duration": flake.duration + "s",
+              "--snow-size": flake.size + "px",
+            } as CSSProperties}>❄</i>
           ))}
         </span>
       </span>
@@ -89,7 +84,7 @@ export function BrandMark() {
           alt={brand.name}
           width={909}
           height={221}
-          className="h-9 w-auto"
+          className="h-10 w-auto sm:h-12"
         />
       ) : (
         <span className="truncate text-[15px] font-semibold tracking-[0.08em] text-foreground">
