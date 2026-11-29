@@ -10,6 +10,7 @@ import {
   Footer,
   FloatingWhatsApp,
   Gallery,
+  GoogleReviews,
   Hero,
   Process,
   Services,
@@ -46,6 +47,7 @@ function Index() {
         <Process />
         <Services />
         <About />
+        <GoogleReviews />
         <CoverageMap />
         <Faqs />
         <Contact />
