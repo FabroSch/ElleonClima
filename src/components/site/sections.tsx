@@ -311,7 +311,7 @@ function ProcessScene({ step }: { step: number }) {
             <image href={brand.symbolSrc} x="132" y="146" width="22" height="25" preserveAspectRatio="xMidYMid meet" />
             <path d="M118 151 91 179m62-28 23 25" stroke="#d9a77d" strokeWidth="12" strokeLinecap="round" />
             <path d="M124 204v28m36-28v28" stroke="#102b43" strokeWidth="13" strokeLinecap="round" />
-            <text x="143" y="248" fill="#c8eafa" fontSize="11" textAnchor="middle">INSTALADOR</text>
+            <text x="143" y="248" fill="#245477" fontSize="11" textAnchor="middle">INSTALADOR</text>
           </g>
           <g className="scene-float" style={{ animationDelay: ".45s" }}>
             <path d="M332 205v-42q0-29 29-29h38q29 0 29 29v42" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
@@ -320,7 +320,7 @@ function ProcessScene({ step }: { step: number }) {
             <path d="M355 129h48l19 75h-86z" fill="#eaf8ff" stroke="#8abbd4" strokeWidth="2" />
             <path d="M365 204v28m30-28v28" stroke="#102b43" strokeWidth="13" strokeLinecap="round" />
             <path d="M357 151 334 173m46-22 22 22" stroke="#d9a77d" strokeWidth="11" strokeLinecap="round" />
-            <text x="379" y="248" fill="#c8eafa" fontSize="11" textAnchor="middle">CLIENTE</text>
+            <text x="379" y="248" fill="#245477" fontSize="11" textAnchor="middle">CLIENTE</text>
           </g>
           <path d="M204 94q18-17 37 0m-37 18q18-17 37 0" fill="none" stroke="#79e3ff" strokeWidth="3" strokeLinecap="round" className="scene-flow" />
           <path d="M239 82h35a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12h-9l-10 9v-9h-16a12 12 0 0 1-12-12V94a12 12 0 0 1 12-12Z" fill="#245477" stroke="#79e3ff" strokeWidth="1.5" />
@@ -343,14 +343,14 @@ function ProcessScene({ step }: { step: number }) {
           <g className="scene-float">
             <rect x="70" y="65" width="160" height="38" rx="12" fill="#eaf8ff" stroke="#8abbd4" strokeWidth="2" />
             <path d="M85 94h130" stroke="#a9c5d5" strokeWidth="3" strokeLinecap="round" />
-            <text x="150" y="55" fill="#c8eafa" fontSize="11" textAnchor="middle">UNIDAD INTERIOR</text>
+            <text x="150" y="55" fill="#245477" fontSize="11" textAnchor="middle">UNIDAD INTERIOR</text>
           </g>
           <g className="scene-float" style={{ animationDelay: ".5s" }}>
             <rect x="310" y="74" width="132" height="132" rx="18" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
             <circle cx="376" cy="139" r="43" fill="none" stroke="#b9d8e8" strokeWidth="3" />
             <circle cx="376" cy="139" r="7" fill="#79dff7" />
             <path d="M376 132c-17-31-5-38 5-33 10 5 4 22 2 34M383 139c31-17 38-5 33 5-5 10-22 4-34 2M376 146c17 31 5 38-5 33-10-5-4-22-2-34M369 139c-31 17-38 5-33-5 5-10 22-4 34-2" fill="#79dff7" />
-            <text x="376" y="225" fill="#c8eafa" fontSize="11" textAnchor="middle">UNIDAD EXTERIOR</text>
+            <text x="376" y="225" fill="#245477" fontSize="11" textAnchor="middle">UNIDAD EXTERIOR</text>
           </g>
           <path className="scene-flow" d="M230 85h38q20 0 20 20v40q0 20 20 20h2" fill="none" stroke="#79e3ff" strokeWidth="4" strokeLinecap="round" />
           <path className="scene-flow" d="M230 97h24q12 0 12 12v26q0 12 12 12h32" fill="none" stroke="#d4f4ff" strokeWidth="2" strokeLinecap="round" />
