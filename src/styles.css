@@ -194,8 +194,8 @@
 }
 .airflow-snowflake {
   position: absolute;
-  left: var(--snow-x, 24px);
-  top: var(--snow-y, 0px);
+  left: 0;
+  top: 0;
   color: #bcefff;
   font-style: normal;
   font-size: var(--snow-size, 10px);
