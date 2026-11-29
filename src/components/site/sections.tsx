@@ -217,9 +217,9 @@ export function About() {
           <dl className="mt-9 grid gap-3 sm:grid-cols-3">
             {about.values.map((value) => (
               <div key={value.title} className="group rounded-2xl border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 sm:p-5">
-                <dt className="text-base font-bold tracking-tight text-foreground sm:text-lg">{value.title}</dt>
-                <span aria-hidden="true" className="mt-3 block h-1 w-9 rounded-full bg-gradient-to-r from-cyan to-brand transition-all duration-300 group-hover:w-14" />
-                <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <dt className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">{value.title}</dt>
+                <span aria-hidden="true" className="mt-3 block h-1.5 w-12 rounded-full bg-gradient-to-r from-cyan to-brand transition-all duration-300 group-hover:w-16" />
+                <dd className="mt-3 text-[15px] leading-relaxed font-semibold text-foreground/80 sm:text-base">
                   {value.text}
                 </dd>
               </div>
@@ -578,10 +578,13 @@ export function FloatingWhatsApp() {
       aria-label="Contactar con ElLeon Clima por WhatsApp"
       className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#25D366] px-0 text-white shadow-lg transition-all duration-300 hover:w-44 hover:shadow-xl focus-visible:w-44 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 fill-white transition-all duration-300 group-hover:left-4 group-hover:translate-x-0">
-        <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-3.78.99 1.01-3.68-.25-.4a10.5 10.5 0 1 1 8.81 4.77Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" />
-      </svg>
-      <span className="absolute left-14 whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
+      <span className="absolute inset-0 z-10 flex items-center justify-center transition-all duration-300 group-hover:justify-start group-hover:pl-4 group-focus-visible:justify-start group-focus-visible:pl-4">
+        <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 shrink-0" fill="none">
+          <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 27.8l6.2-1.6A12 12 0 1 0 16 3.5Z" stroke="white" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M12.1 10.2c-.4-.8-.8-.8-1.2-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.6s1.5 4.1 1.7 4.4c.2.3 2.9 4.6 7.1 6.2 3.5 1.4 4.2 1.1 5 .9.8-.1 2.5-1 2.8-2 .4-1 .4-1.8.2-2-.1-.2-.4-.3-.9-.5l-2.7-1.3c-.4-.2-.7-.3-1 .2-.3.5-1.1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-1.9-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.7-.8c.2-.2.3-.4.5-.7.1-.3.1-.5 0-.7l-1.2-2.8Z" fill="white" transform="translate(2 -1)" />
+        </svg>
+      </span>
+      <span className="absolute left-[3.5rem] z-10 whitespace-nowrap text-sm font-bold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
     </a>
   );
 }
