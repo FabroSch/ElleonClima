@@ -1,5 +1,5 @@
 /*
- * CONTENIDO DEL SITIO — EL LEON CLIMA
+ * CONTENIDO DEL SITIO — ElLeon Clima
  * ------------------------------------------------------------------
  * Todo el texto, los datos de contacto, las zonas, las preguntas
  * frecuentes y la galería se editan aquí. Los componentes solo lo pintan.
@@ -17,11 +17,11 @@ import proyectoOficina from "@/assets/proyecto-oficina.jpg";
 import proyectoMantenimiento from "@/assets/proyecto-mantenimiento.jpg";
 
 export const brand = {
-  name: "EL LEON CLIMA",
+  name: "ElLeon Clima",
   tagline: "Aire acondicionado y climatización",
   /*
    * LOGO ORIGINAL (recortes exactos del archivo subido, con el fondo blanco retirado).
-   * symbol: el león, sin texto. wordmark: el texto "EL LEON CLIMA".
+   * symbol: el león, sin texto. wordmark: el texto "ElLeon Clima".
    */
   symbolSrc: "/images/el-leon-clima-simbolo.png.png",
 wordmarkSrc: "/images/el-leon-clima-texto.png.png",
@@ -56,7 +56,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Climatización profesional · Costa del Sol",
+  eyebrow: "Climatización profesional · Málaga",
   title: "Más de 20 años climatizando hogares y espacios.",
   lead: "Especialistas en aire acondicionado por conductos, sistemas Airzone e instalaciones de climatización. Realizamos instalaciones, mantenimiento y reparación de equipos de aire acondicionado.",
   primaryCta: "Solicitar presupuesto",
@@ -125,7 +125,7 @@ export const about = {
   title: "Una forma de trabajar cuidada, de principio a fin.",
   /* Sustituye estos párrafos por la presentación real de la empresa. */
   paragraphs: [
-    "En EL LEON CLIMA llevamos más de 20 años dedicados a la climatización: instalación, mantenimiento y reparación de aire acondicionado en hogares y espacios de todo tipo.",
+    "En ElLeon Clima llevamos más de 20 años dedicados a la climatización: instalación, mantenimiento y reparación de aire acondicionado en hogares y espacios de todo tipo.",
     "Creemos que una buena instalación empieza por escuchar. Por eso vemos el espacio, entendemos cómo se usa y proponemos la solución que encaja, sin complicarla más de lo necesario.",
   ],
   values: [
