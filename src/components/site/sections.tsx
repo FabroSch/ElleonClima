@@ -389,12 +389,12 @@ export function Process() {
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-bold tracking-[0.2em] text-brand">PASO {String(activeStep + 1).padStart(2, "0")}</span>
-                  <span className="h-px flex-1 bg-white/15" />
-                  <span className="text-xs text-white/45">04 / 04</span>
+                  <span className="h-px flex-1 bg-navy/15" />
+                  <span className="text-xs text-muted-foreground">04 / 04</span>
                 </div>
                 <h3 key={step.title} className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">{step.title}</h3>
                 <p key={step.text} className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{step.text}</p>
-                <div className="mt-8 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="mt-8 h-1.5 overflow-hidden rounded-full bg-navy/10">
                   <div className="process-progress h-full rounded-full bg-gradient-to-r from-cyan to-brand" style={{ width: (((activeStep + 1) / process.steps.length) * 100) + "%" }} />
                 </div>
                 <div className="mt-6 grid grid-cols-4 gap-2">
