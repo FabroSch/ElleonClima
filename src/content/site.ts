@@ -36,7 +36,7 @@ export const contact = {
   /* Formato teléfono: "+34 600 000 000". WhatsApp: solo dígitos con prefijo, "34600000000". */
   phone: "+34 663 35 59 44",
   whatsapp: "34663355944",
-  email: "",
+  email: "elleonclima@gmail.com",
   address: "",
   hours: "",
 };
