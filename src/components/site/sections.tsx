@@ -291,6 +291,11 @@ function ProcessScene({ step }: { step: number }) {
           <path d="M328 69h72a18 18 0 0 1 18 18v22a18 18 0 0 1-18 18h-20l-17 16v-16h-35a18 18 0 0 1-18-18V87a18 18 0 0 1 18-18Z" fill="url(#sceneBlue)" />
           <circle cx="350" cy="98" r="4" fill="#0b2943" /><circle cx="370" cy="98" r="4" fill="#0b2943" /><circle cx="390" cy="98" r="4" fill="#0b2943" />
           <path d="M160 180h-26m26 12h-18M360 180h26m-26 12h18" stroke="#79e3ff" strokeWidth="3" strokeLinecap="round" className="scene-flow" />
+          <g className="scene-pulse">
+            <rect x="398" y="165" width="66" height="48" rx="8" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+            <circle cx="431" cy="189" r="15" fill="none" stroke="#79e3ff" strokeWidth="2" />
+            <path d="M431 174v30m-15-15h30" stroke="#79e3ff" strokeWidth="2" strokeLinecap="round" />
+          </g>
         </g>
       )}
       {step === 1 && (
