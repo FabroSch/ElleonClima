@@ -30,7 +30,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Button asChild size="sm" className="hidden rounded-full px-4 shadow-none sm:inline-flex">
+          <Button asChild size="sm" className="hidden h-[34px] rounded-full px-3 text-[13px] font-bold shadow-sm ring-1 ring-brand/20 transition-all duration-300 hover:shadow-md sm:inline-flex">
             <a href="#contacto">{hero.primaryCta}</a>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
