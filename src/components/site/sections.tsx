@@ -539,6 +539,51 @@ export function Contact() {
   );
 }
 
+/** Google reviews widget supplied by Elfsight. */
+export function GoogleReviews() {
+  useEffect(() => {
+    const scriptId = "elfsight-platform-script";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://elfsightcdn.com/platform.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+  return (
+    <section id="opiniones" className={section}>
+      <div className={container}>
+        <Reveal>
+          <Eyebrow>Opiniones de nuestros clientes</Eyebrow>
+          <Heading>La confianza de quienes ya nos eligieron.</Heading>
+          <p className="mt-4 max-w-2xl text-muted-foreground">
+            Conocé las experiencias de clientes que confiaron en ElLeon Clima para sus instalaciones y servicios de climatización.
+          </p>
+        </Reveal>
+        <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6">
+          <div
+            className="elfsight-app-cb2f19c7-47e0-48ad-be5b-009d127cf7ac"
+            data-elfsight-app-lazy
+          />
+        </div>
+        <div className="mt-8 flex justify-center">
+          <a
+            href="https://g.page/r/CU6tIl9AvbyzEBI/review"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            <span aria-hidden="true" className="text-base text-amber-300">★</span>
+            Dejar una reseña en Google
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Footer() {
   const whatsappUrl = `https://wa.me/${contact.whatsapp}`;
   return (
