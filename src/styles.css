@@ -184,10 +184,7 @@
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/*
- * Lion airflow (see src/components/site/BrandMark.tsx).
- * Particles leave the mouth anchor, travel along --air-angle and fade. Total run: about 1.3s.
- */
+/* Lion roar: recognizable snowflakes blown from the logo. */
 .airflow {
   position: absolute;
   left: var(--mouth-x, 80%);
@@ -195,37 +192,48 @@
   rotate: var(--air-angle, 0deg);
   pointer-events: none;
 }
-.airflow i {
+.airflow-snowflake {
   position: absolute;
-  left: 0;
-  top: var(--y, 0px);
-  width: var(--w, 4px);
-  height: var(--h, 4px);
-  border-radius: 9999px;
-  background: var(--c);
+  left: var(--snow-x, 24px);
+  top: var(--snow-y, 0px);
+  color: #bcefff;
+  font-style: normal;
+  font-size: var(--snow-size, 10px);
+  line-height: 1;
   opacity: 0;
-  animation: airflow 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) 1 both;
+  text-shadow: 0 0 8px rgb(125 220 255 / 75%);
+  animation: snow-blast var(--snow-duration, 1.2s) cubic-bezier(.16,.68,.3,1) var(--snow-delay, 0s) 1 both;
 }
-@keyframes airflow {
-  0% {
-    opacity: 0;
-    transform: translateX(0) scale(0.4);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(var(--x, 30px)) scale(1);
-  }
+@keyframes snow-blast {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.35); }
+  18% { opacity: 1; }
+  72% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--snow-drift, 42px), 9px) rotate(210deg) scale(1.05); }
 }
+
+/* Process sequence: each illustrated scene has a gentle, continuous motion. */
+.process-scene { animation: scene-enter .65s cubic-bezier(.2,.7,.2,1) both; }
+.process-scene .scene-float { animation: scene-float 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.process-scene .scene-pulse { animation: scene-pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.process-scene .scene-flow { stroke-dasharray: 7 9; animation: scene-flow 1.5s linear infinite; }
+@keyframes scene-enter { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes scene-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes scene-pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes scene-flow { to { stroke-dashoffset: -32; } }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .airflow {
+  .airflow,
+  .airflow-snowflake {
     display: none;
+  }
+  .process-scene,
+  .process-scene .scene-float,
+  .process-scene .scene-pulse,
+  .process-scene .scene-flow {
+    animation: none !important;
   }
   .reveal-pending {
     opacity: 1;
