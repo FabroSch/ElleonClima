@@ -301,6 +301,44 @@ function ProcessScene({ step }: { step: number }) {
       {step === 1 && (
         <g>
           <g className="scene-float">
+            <path d="M92 205v-48q0-30 30-30h42q30 0 30 30v48" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+            <circle cx="143" cy="91" r="28" fill="#d9a77d" />
+            <path d="M116 88q2-31 29-31 25 0 27 30-12-10-28-10-16 0-28 11" fill="#102b43" />
+            <path d="M121 120h44l18 84h-80z" fill="#167bc0" stroke="#79dff7" strokeWidth="2" />
+            <path d="M130 139h25" stroke="#eaf8ff" strokeWidth="3" strokeLinecap="round" />
+            <image href={brand.symbolSrc} x="132" y="146" width="22" height="25" preserveAspectRatio="xMidYMid meet" />
+            <path d="M118 151 91 179m62-28 23 25" stroke="#d9a77d" strokeWidth="12" strokeLinecap="round" />
+            <path d="M124 204v28m36-28v28" stroke="#102b43" strokeWidth="13" strokeLinecap="round" />
+            <text x="143" y="248" fill="#c8eafa" fontSize="11" textAnchor="middle">INSTALADOR</text>
+          </g>
+          <g className="scene-float" style={{ animationDelay: ".45s" }}>
+            <path d="M332 205v-42q0-29 29-29h38q29 0 29 29v42" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+            <circle cx="379" cy="99" r="27" fill="#d9a77d" />
+            <path d="M353 94q4-27 27-27 23 0 26 26-15-9-27-9-15 0-26 10" fill="#25364a" />
+            <path d="M355 129h48l19 75h-86z" fill="#eaf8ff" stroke="#8abbd4" strokeWidth="2" />
+            <path d="M365 204v28m30-28v28" stroke="#102b43" strokeWidth="13" strokeLinecap="round" />
+            <path d="M357 151 334 173m46-22 22 22" stroke="#d9a77d" strokeWidth="11" strokeLinecap="round" />
+            <text x="379" y="248" fill="#c8eafa" fontSize="11" textAnchor="middle">CLIENTE</text>
+          </g>
+          <path d="M204 94q18-17 37 0m-37 18q18-17 37 0" fill="none" stroke="#79e3ff" strokeWidth="3" strokeLinecap="round" className="scene-flow" />
+          <path d="M239 82h35a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12h-9l-10 9v-9h-16a12 12 0 0 1-12-12V94a12 12 0 0 1 12-12Z" fill="#245477" stroke="#79e3ff" strokeWidth="1.5" />
+          <circle cx="252" cy="102" r="2.5" fill="#eaf8ff" /><circle cx="264" cy="102" r="2.5" fill="#eaf8ff" /><circle cx="276" cy="102" r="2.5" fill="#eaf8ff" />
+        </g>
+      )}
+      {step === 2 && (
+        <g className="scene-float">
+          <path d="M170 43h145l42 42v133H170z" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
+          <path d="M315 43v43h42" fill="#245477" stroke="#8abbd4" strokeWidth="2" />
+          <path d="M198 112h126M198 139h104M198 166h115" stroke="#a9c5d5" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="202" cy="84" r="13" fill="#79e3ff" />
+          <path d="m196 84 4 4 8-9" fill="none" stroke="#0b2943" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="282" y="178" width="48" height="22" rx="11" fill="#79e3ff" />
+          <text x="306" y="193" fontSize="10" fontWeight="700" fill="#0b2943" textAnchor="middle">OK</text>
+        </g>
+      )}
+      {step === 3 && (
+        <g>
+          <g className="scene-float">
             <rect x="70" y="65" width="160" height="38" rx="12" fill="#eaf8ff" stroke="#8abbd4" strokeWidth="2" />
             <path d="M85 94h130" stroke="#a9c5d5" strokeWidth="3" strokeLinecap="round" />
             <text x="150" y="55" fill="#c8eafa" fontSize="11" textAnchor="middle">UNIDAD INTERIOR</text>
@@ -316,26 +354,7 @@ function ProcessScene({ step }: { step: number }) {
           <path className="scene-flow" d="M230 97h24q12 0 12 12v26q0 12 12 12h32" fill="none" stroke="#d4f4ff" strokeWidth="2" strokeLinecap="round" />
         </g>
       )}
-      {step === 2 && (
-        <g className="scene-float">
-          <path d="M170 43h145l42 42v133H170z" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
-          <path d="M315 43v43h42" fill="#245477" stroke="#8abbd4" strokeWidth="2" />
-          <path d="M198 112h126M198 139h104M198 166h115" stroke="#a9c5d5" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="202" cy="84" r="13" fill="#79e3ff" />
-          <path d="m196 84 4 4 8-9" fill="none" stroke="#0b2943" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="282" y="178" width="48" height="22" rx="11" fill="#79e3ff" />
-          <text x="306" y="193" fontSize="10" fontWeight="700" fill="#0b2943" textAnchor="middle">OK</text>
-        </g>
-      )}
-      {step === 3 && (
-        <g className="scene-float">
-          <rect x="155" y="45" width="210" height="175" rx="20" fill="#183f60" stroke="#8abbd4" strokeWidth="2" />
-          <rect x="183" y="70" width="154" height="22" rx="8" fill="#eaf8ff" opacity=".95" />
-          <path d="M187 120h110M187 145h85M187 170h94" stroke="#a9c5d5" strokeWidth="5" strokeLinecap="round" />
-          <circle className="scene-pulse" cx="335" cy="184" r="34" fill="#79e3ff" />
-          <path d="m319 184 11 11 22-25" fill="none" stroke="#0b2943" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      )}
+
     </svg>
   );
 }
@@ -387,7 +406,7 @@ export function Process() {
               </div>
               <div className="relative flex min-h-[240px] items-center justify-center rounded-2xl border border-white/5 bg-white/[0.025] px-2 py-4 sm:min-h-[290px]">
                 <ProcessScene step={activeStep} />
-                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] text-cyan/65 uppercase">El León Clima · Costa del Sol</span>
+                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] text-cyan/65 uppercase">ElLeon Clima · Costa del Sol</span>
               </div>
             </div>
           </div>
@@ -536,7 +555,7 @@ export function Footer() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de EL LEON CLIMA" className="inline-flex items-center gap-2 hover:text-foreground">
+          <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-2 hover:text-foreground">
             <Instagram className="size-4" /> Instagram
           </a>
           <p>© {new Date().getFullYear()} {brand.name}</p>
@@ -555,10 +574,10 @@ export function FloatingWhatsApp() {
       href={`https://wa.me/${contact.whatsapp}?text=${message}`}
       target="_blank"
       rel="noreferrer"
-      aria-label="Contactar con EL LEON CLIMA por WhatsApp"
-      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#25D366] px-4 text-white shadow-lg transition-all duration-300 hover:w-44 hover:justify-start hover:shadow-xl focus-visible:w-44 focus-visible:justify-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
+      aria-label="Contactar con ElLeon Clima por WhatsApp"
+      className="group fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#25D366] px-0 text-white shadow-lg transition-all duration-300 hover:w-44 hover:justify-start hover:px-4 hover:shadow-xl focus-visible:w-44 focus-visible:justify-start focus-visible:px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 shrink-0 fill-white opacity-100 transition-all duration-300 group-hover:left-4 group-hover:translate-x-0">
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="pointer-events-none relative size-7 shrink-0 fill-white opacity-100">
         <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-3.78.99 1.01-3.68-.25-.4a10.5 10.5 0 1 1 8.81 4.77Zm5.77-7.86c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55l-.62-.01c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" />
       </svg>
       <span className="whitespace-nowrap text-sm font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">Contactanos</span>
