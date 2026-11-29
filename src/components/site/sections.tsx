@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   Check,
   Mail,
+  MessageCircle,
   Instagram,
   MapPin,
   Phone,
@@ -373,41 +374,41 @@ export function Process() {
   const step = process.steps[activeStep];
 
   return (
-    <section id="proceso" className={section + " overflow-hidden bg-navy text-navy-foreground"}>
+    <section id="proceso" className={section + " overflow-hidden"}>
       <div className={container}>
         <Reveal>
-          <Eyebrow onDark>{process.eyebrow}</Eyebrow>
+          <Eyebrow>{process.eyebrow}</Eyebrow>
           <Heading>{process.title}</Heading>
-          <p className="mt-4 max-w-xl leading-relaxed text-navy-foreground/65">Te acompañamos desde la primera consulta hasta la puesta en marcha de tu instalación.</p>
+          <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Te acompañamos desde la primera consulta hasta la puesta en marcha de tu instalación.</p>
         </Reveal>
         <Reveal className="mt-12 sm:mt-16">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b223b] px-5 py-8 shadow-2xl shadow-black/10 sm:px-10 sm:py-10">
-            <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-cyan/10 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-brand/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-white/95 via-sky-50/90 to-cyan-100/70 px-5 py-8 shadow-xl shadow-sky-900/5 sm:px-10 sm:py-10">
+            <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-cyan/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-brand/10 blur-3xl" />
             <div className="relative z-10 grid items-center gap-7 lg:grid-cols-2 lg:gap-10">
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold tracking-[0.2em] text-cyan">PASO {String(activeStep + 1).padStart(2, "0")}</span>
+                  <span className="text-sm font-bold tracking-[0.2em] text-brand">PASO {String(activeStep + 1).padStart(2, "0")}</span>
                   <span className="h-px flex-1 bg-white/15" />
                   <span className="text-xs text-white/45">04 / 04</span>
                 </div>
-                <h3 key={step.title} className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">{step.title}</h3>
-                <p key={step.text} className="mt-4 max-w-md text-base leading-relaxed text-white/65">{step.text}</p>
+                <h3 key={step.title} className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">{step.title}</h3>
+                <p key={step.text} className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{step.text}</p>
                 <div className="mt-8 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div className="process-progress h-full rounded-full bg-gradient-to-r from-cyan to-brand" style={{ width: (((activeStep + 1) / process.steps.length) * 100) + "%" }} />
                 </div>
                 <div className="mt-6 grid grid-cols-4 gap-2">
                   {process.steps.map((item, index) => (
-                    <button key={item.title} type="button" onClick={() => setActiveStep(index)} aria-label={"Ver paso " + (index + 1) + ": " + item.title} aria-current={activeStep === index ? "step" : undefined} className={"rounded-xl border px-2 py-3 text-left transition-all duration-300 " + (activeStep === index ? "border-cyan/60 bg-cyan/10 text-white" : "border-white/10 bg-white/[0.03] text-white/45 hover:border-white/30 hover:text-white/80")}>
+                    <button key={item.title} type="button" onClick={() => setActiveStep(index)} aria-label={"Ver paso " + (index + 1) + ": " + item.title} aria-current={activeStep === index ? "step" : undefined} className={"rounded-xl border px-2 py-3 text-left transition-all duration-300 " + (activeStep === index ? "border-brand/40 bg-brand/10 text-brand" : "border-slate-300 bg-white/60 text-muted-foreground hover:border-brand/40 hover:text-foreground")}>
                       <span className="block text-xs font-bold">{String(index + 1).padStart(2, "0")}</span>
                       <span className="mt-1 hidden text-[10px] leading-tight sm:block">{["Consulta", "Visita", "Propuesta", "Instalación"][index]}</span>
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="relative flex min-h-[240px] items-center justify-center rounded-2xl border border-white/5 bg-white/[0.025] px-2 py-4 sm:min-h-[290px]">
+              <div className="relative flex min-h-[240px] items-center justify-center rounded-2xl border border-sky-200/70 bg-white/55 px-2 py-4 sm:min-h-[290px]">
                 <ProcessScene step={activeStep} />
-                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] text-cyan/65 uppercase">ElLeon Clima · Costa del Sol</span>
+                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] text-brand/70 uppercase">ElLeon Clima · Málaga</span>
               </div>
             </div>
           </div>
@@ -551,7 +552,7 @@ export function Footer() {
             <img src={brand.wordmarkSrc} alt={brand.name} width={909} height={221} className="h-9 w-auto max-w-[190px] object-contain" />
           </a>
           <p className="mt-6 max-w-sm text-base leading-relaxed text-white/80">{footer.note}</p>
-          <p className="mt-3 text-sm font-semibold tracking-wide text-cyan">Climatización profesional · Costa del Sol</p>
+          <p className="mt-3 text-sm font-semibold tracking-wide text-cyan">Climatización profesional · Málaga</p>
         </div>
         <div className="lg:col-span-3">
           <h2 className="text-sm font-extrabold tracking-[0.16em] text-cyan uppercase">Explorá la web</h2>
@@ -565,9 +566,10 @@ export function Footer() {
           <h2 className="text-sm font-extrabold tracking-[0.16em] text-cyan uppercase">Hablemos de tu proyecto</h2>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">Contanos qué necesitás y te ayudamos a encontrar la solución de climatización adecuada.</p>
           <div className="mt-5 flex flex-col items-start gap-3 text-sm">
-            <a href={`tel:${contact.phone.replaceAll(" ", "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Phone className="size-4 text-cyan" />{contact.phone}</a>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-8 items-center justify-center rounded-full bg-[#25D366] text-white"> <Phone className="size-4" /> </span>Escribinos por WhatsApp</a>
-            <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Instagram className="size-4 text-cyan" />Instagram</a>
+            <a href={`tel:${contact.phone.replaceAll(" ", "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-cyan"><Phone className="size-4" /></span>{contact.phone}</a>
+            {contact.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-cyan"><Mail className="size-4" /></span>{contact.email}</a>}
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-cyan"><MessageCircle className="size-4" /></span>Escribinos por WhatsApp</a>
+            <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-cyan"><Instagram className="size-4" /></span>Instagram</a>
           </div>
         </div>
       </div>
