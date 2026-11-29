@@ -193,7 +193,7 @@ export function Services() {
 
 export function About() {
   return (
-    <section id="nosotros" className={`${section} bg-card`}>
+    <section id="nosotros" className={`${section} bg-transparent`}>
       <div className={`${container} grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16`}>
         <Reveal className="lg:col-span-5">
           <img
@@ -539,27 +539,42 @@ export function Contact() {
 }
 
 export function Footer() {
+  const whatsappUrl = `https://wa.me/${contact.whatsapp}`;
   return (
-    <footer className="border-t border-border">
-      <div
-        className={`${container} flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between`}
-      >
-        <div>
-          <p className="font-semibold tracking-[0.08em] text-foreground">{brand.name}</p>
-          <p className="mt-1">{footer.note}</p>
-        </div>
-        <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-foreground">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-4">
-          <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-2 hover:text-foreground">
-            <Instagram className="size-4" /> Instagram
+    <footer className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-[#087BCB] via-[#075A9D] to-[#07182D] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[28rem] rounded-full bg-cyan/20 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-1/4 size-[26rem] rounded-full bg-white/10 blur-3xl" />
+      <div className={`${container} relative grid gap-12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-10`}>
+        <div className="lg:col-span-5">
+          <a href="#inicio" aria-label={`${brand.name}, inicio`} className="inline-flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-black/10 transition-transform duration-300 hover:-translate-y-1">
+            <img src={brand.symbolSrc} alt="" width={64} height={64} className="size-12 object-contain" />
+            <img src={brand.wordmarkSrc} alt={brand.name} width={909} height={221} className="h-9 w-auto max-w-[190px] object-contain" />
           </a>
-          <p>© {new Date().getFullYear()} {brand.name}</p>
+          <p className="mt-6 max-w-sm text-base leading-relaxed text-white/80">{footer.note}</p>
+          <p className="mt-3 text-sm font-semibold tracking-wide text-cyan">Climatización profesional · Costa del Sol</p>
+        </div>
+        <div className="lg:col-span-3">
+          <h2 className="text-sm font-extrabold tracking-[0.16em] text-cyan uppercase">Explorá la web</h2>
+          <nav aria-label="Navegación del pie" className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 text-sm text-white/80">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href} className="w-fit transition-colors hover:text-white">{item.label}</a>
+            ))}
+          </nav>
+        </div>
+        <div className="lg:col-span-4">
+          <h2 className="text-sm font-extrabold tracking-[0.16em] text-cyan uppercase">Hablemos de tu proyecto</h2>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">Contanos qué necesitás y te ayudamos a encontrar la solución de climatización adecuada.</p>
+          <div className="mt-5 flex flex-col items-start gap-3 text-sm">
+            <a href={`tel:${contact.phone.replace(/\\s/g, "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Phone className="size-4 text-cyan" />{contact.phone}</a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-8 items-center justify-center rounded-full bg-[#25D366] text-white"> <Phone className="size-4" /> </span>Escribinos por WhatsApp</a>
+            <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Instagram className="size-4 text-cyan" />Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div className="relative border-t border-white/15">
+        <div className={`${container} flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between`}>
+          <p>© {new Date().getFullYear()} {brand.name}. Todos los derechos reservados.</p>
+          <a href="#inicio" className="font-semibold tracking-wide transition-colors hover:text-white">Volver arriba ↑</a>
         </div>
       </div>
     </footer>
