@@ -565,7 +565,7 @@ export function Footer() {
           <h2 className="text-sm font-extrabold tracking-[0.16em] text-cyan uppercase">Hablemos de tu proyecto</h2>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">Contanos qué necesitás y te ayudamos a encontrar la solución de climatización adecuada.</p>
           <div className="mt-5 flex flex-col items-start gap-3 text-sm">
-            <a href={`tel:${contact.phone.replace(/\\s/g, "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Phone className="size-4 text-cyan" />{contact.phone}</a>
+            <a href={`tel:${contact.phone.replaceAll(" ", "")}`} className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Phone className="size-4 text-cyan" />{contact.phone}</a>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><span className="flex size-8 items-center justify-center rounded-full bg-[#25D366] text-white"> <Phone className="size-4" /> </span>Escribinos por WhatsApp</a>
             <a href="https://www.instagram.com/elleonclima/" target="_blank" rel="noreferrer" aria-label="Instagram de ElLeon Clima" className="inline-flex items-center gap-3 transition-colors hover:text-cyan"><Instagram className="size-4 text-cyan" />Instagram</a>
           </div>
